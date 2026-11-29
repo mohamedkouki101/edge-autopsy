@@ -1,0 +1,8 @@
+# Leak lab L2b (PLAN §8.2). Read by `tasks.py leaklab`, not by load_config: the leak's
+# overrides live in leaklab.LEAKS["L2b"] and are applied to configs/base.yaml + the XGBoost
+# primary model. Logged with phase = leaklab; never a dev trial.
+leak: L2b
+base: ../base.yaml
+model: xgb
+scheme: expanding
+description: "Earned future return as a feature: shift(-(lag+1)), the first day a lag-1 position earns, cross-sectionally ranked, as a 15th feature (Kouki 2026-11-10)."

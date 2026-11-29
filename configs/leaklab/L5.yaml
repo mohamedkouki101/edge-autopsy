@@ -1,0 +1,8 @@
+# Leak lab L5 (PLAN §8.2). Read by `tasks.py leaklab`, not by load_config: the leak's
+# overrides live in leaklab.LEAKS["L5"] and are applied to configs/base.yaml + the XGBoost
+# primary model (expanding). Logged with phase = leaklab; never a dev trial.
+leak: L5
+base: ../base.yaml
+model: xgb
+scheme: expanding
+description: "No purge, daily-sampled overlapping 5-day labels: train on every day, purge 0, embargo 0 (outer and inner folds)."

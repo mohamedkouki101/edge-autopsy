@@ -1,0 +1,254 @@
+[
+ {
+  "test_start": "2012-01-06",
+  "test_end": "2012-12-28",
+  "train_end": "2011-12-23",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 14
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.002444770702669707,
+     0.02627069372166154,
+     0.006367269194042185
+    ],
+    "mean_ic": 0.011694244539457811,
+    "fit_info": [
+     {
+      "best_iteration": 0
+     },
+     {
+      "best_iteration": 38
+     },
+     {
+      "best_iteration": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2013-01-04",
+  "test_end": "2013-12-27",
+  "train_end": "2012-12-21",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 26
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.02652792069048565,
+     0.014544467756981287,
+     0.021991882684520486
+    ],
+    "mean_ic": 0.021021423710662474,
+    "fit_info": [
+     {
+      "best_iteration": 43
+     },
+     {
+      "best_iteration": 0
+     },
+     {
+      "best_iteration": 31
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2014-01-03",
+  "test_end": "2014-12-26",
+  "train_end": "2013-12-20",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 220
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.014544467756981287,
+     0.019288790400135314,
+     0.05876973430881788
+    ],
+    "mean_ic": 0.030867664155311492,
+    "fit_info": [
+     {
+      "best_iteration": 0
+     },
+     {
+      "best_iteration": 31
+     },
+     {
+      "best_iteration": 626
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2015-01-02",
+  "test_end": "2015-12-24",
+  "train_end": "2014-12-19",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 248
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.019288790400135314,
+     0.06540816326530613,
+     -0.0025561727489313854
+    ],
+    "mean_ic": 0.027380260305503352,
+    "fit_info": [
+     {
+      "best_iteration": 31
+     },
+     {
+      "best_iteration": 626
+     },
+     {
+      "best_iteration": 83
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2015-12-31",
+  "test_end": "2016-12-23",
+  "train_end": "2015-12-18",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 387
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.06540816326530613,
+     0.00863029827315542,
+     0.046509037690827794
+    ],
+    "mean_ic": 0.04018249974309645,
+    "fit_info": [
+     {
+      "best_iteration": 626
+     },
+     {
+      "best_iteration": 341
+     },
+     {
+      "best_iteration": 191
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2016-12-30",
+  "test_end": "2016-12-30",
+  "train_end": "2016-12-16",
+  "best_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200
+  },
+  "refit_params": {
+   "max_depth": 2,
+   "learning_rate": 0.01,
+   "min_child_weight": 200,
+   "n_estimators": 178
+  },
+  "trials": [
+   {
+    "params": {
+     "max_depth": 2,
+     "learning_rate": 0.01,
+     "min_child_weight": 200
+    },
+    "inner_ic": [
+     0.00863029827315542,
+     0.054834760943123936,
+     -0.035888769671559455
+    ],
+    "mean_ic": 0.009192096514906635,
+    "fit_info": [
+     {
+      "best_iteration": 341
+     },
+     {
+      "best_iteration": 191
+     },
+     {
+      "best_iteration": 0
+     }
+    ]
+   }
+  ]
+ }
+]

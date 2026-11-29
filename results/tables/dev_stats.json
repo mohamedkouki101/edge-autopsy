@@ -1,0 +1,26 @@
+{
+ "eval": [
+  "1980-01-01",
+  "2016-12-31"
+ ],
+ "T": 9333,
+ "n_rows": 9,
+ "N_configs": 43,
+ "N_fits": 3885,
+ "var_sr_daily": 6.205519250742211e-05,
+ "pbo": 0.1688034188034188,
+ "pbo_paper": 0.20528360528360529,
+ "pbo_share_tied": 0.07296037296037296,
+ "pbo_n_splits": 12870,
+ "spa_pvalue": 0.1534,
+ "spa_pvalues": {
+  "lower": 0.1172,
+  "consistent": 0.1534,
+  "upper": 0.1886
+ },
+ "spa_superior": [],
+ "spa_block": 4,
+ "benchmark": "equal_weight_bh",
+ "reps": 10000,
+ "seed": 20261106
+}

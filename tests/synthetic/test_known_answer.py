@@ -102,7 +102,68 @@ def test_pure_noise_gives_an_ic_indistinguishable_from_zero(noise_world, name):
     m = w.run(_models(w.cfg)[name], lambda u: long_rank(w.signal, "signal"))
     print(name, json.dumps({k: m[k] for k in ("ic_mean", "ic_t_nw", "sharpe_gross")}))
     assert abs(m["ic_t_nw"]) < 1.96  # 95% CI of the mean IC contains 0
-    # DSR < 0.5 and PBO ~ 0.5 (PLAN §9.2) are added when the stats layer exists (P5).
+    # DSR / PBO parts: test_noise_world_trials_are_neither_certified_nor_called_robust (P5 S6).
+
+
+def _rule_trials(cfg):
+    """22 single-feature rules (11 asset features x sign), the noise-world trial set."""
+    from edge_autopsy.features import ASSET_FEATURES, raw_features
+    from edge_autopsy.runner import RuleModel
+
+    cache: dict = {}
+
+    def make(f, sign):
+        def score(u):
+            if "raw" not in cache:
+                cache["raw"] = raw_features(u.returns, u.mkt, cfg.features)
+            return sign * cache["raw"][f]
+
+        name = f"rule_{f}_{'pos' if sign > 0 else 'neg'}"
+        return RuleModel(name, {"feature": f, "sign": sign}, score)
+
+    return [make(f, s) for f in ASSET_FEATURES for s in (1, -1)]
+
+
+@pytest.mark.slow
+def test_noise_world_trials_are_neither_certified_nor_called_robust(noise_world):
+    """PLAN §9.2 noise parts, end to end through run_experiment. Active gross returns (rule
+    minus the equal-weight universe). Gross, because the synthetic drift and rf are 0, so
+    costs alone would push every net Sharpe below 0. Active, because the seed-12 market drew
+    an annualised Sharpe of -0.37 over 2006-2015, which made every long-only rule negative and
+    the first (absolute) version pass trivially (P5 ledger). Asserted: the deflation bites
+    (DSR < PSR of the best trial), DSR stays below the H3 bar 0.95, and PBO is inside the
+    range a single noise draw produces (S4: sd ~0.2, q10-q90 0.25-0.76 at N = 20)."""
+    from edge_autopsy.stats.pbo import pbo_cscv
+    from edge_autopsy.stats.sharpe import deflated_sharpe, moments, psr
+
+    w = noise_world
+    cols = {}
+    for rule in _rule_trials(w.cfg):
+        row = run_experiment(
+            w.cfg, rule, panel_path=w.panel, log_path=w.tmp / "trials.jsonl",
+            results_dir=w.tmp / "results", data_version="synthetic",
+            config_path="synthetic", phase="exploratory",
+        )  # fmt: skip
+        lo, hi = row["split"]["eval"]
+        d = pd.read_parquet(w.tmp / "results" / row["run_id"] / "daily.parquet").loc[lo:hi]
+        cols[rule.name] = d["gross"]
+    m = pd.DataFrame(cols)
+    m = m.sub(w.returns.loc[m.index].mean(axis=1), axis=0)  # active vs equal-weight universe
+    rf = pd.Series(0.0, index=m.index)
+    srs = {k: moments(m[k], rf)["sr"] for k in m}
+    best = max(srs, key=srs.get)
+    mb = moments(m[best], rf)
+    dsr = deflated_sharpe(mb["sr"], mb["T"], mb["skew"], mb["kurt"], np.array(list(srs.values())))
+    p_best = psr(mb["sr"], mb["T"], mb["skew"], mb["kurt"])
+    pbo = pbo_cscv(m.to_numpy())
+    print(
+        f"noise trials N={m.shape[1]} T={len(m)}: best {best} ann SR {mb['sr'] * 252**0.5:.3f}, "
+        f"PSR {p_best:.3f}, DSR {dsr:.3f}; PBO {pbo['pbo']:.3f} (paper {pbo['pbo_paper']:.3f})"
+    )
+    assert m.shape[1] == 22 and m.notna().all().all()
+    assert dsr < p_best
+    assert dsr < 0.95
+    assert 0.15 <= pbo["pbo"] <= 0.85
 
 
 def _leak(lead):

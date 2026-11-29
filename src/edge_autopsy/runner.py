@@ -132,24 +132,37 @@ def run_hash(cfg: ExperimentCfg, model: str, params: dict) -> str:
         model: str
         params: dict
 
-    return config_hash(_Run(base=cfg, model=model, params=params))
+    # model_construct: hash without re-validating. `cfg` is already a validated ExperimentCfg,
+    # except a leaklab config, which is invalid on purpose (L5: unpurged). Same bytes as the
+    # validating constructor for every valid config (checked: logged B0 hash reproduced).
+    return config_hash(_Run.model_construct(base=cfg, model=model, params=params))
 
 
 def _long(wide: pd.DataFrame) -> pd.Series:
     return wide.rename_axis(index="date", columns="asset").stack(future_stack=True)
 
 
-def _walk_forward_scores(model: LearnedModel, u: Universe, weekly, labels, cfg, period):
+def _walk_forward_scores(model: LearnedModel, u: Universe, weekly, labels, cfg, period, leak=None):
     days = u.returns.index
+    daily = leak is not None and leak.daily_train  # L5 only: train on every day
     X = model.features(u)
-    X = X[X.index.get_level_values("date").isin(weekly)]
+    if not daily:
+        X = X[X.index.get_level_values("date").isin(weekly)]
     X = X[_long(u.available).reindex(X.index).fillna(False).astype(bool).to_numpy()]
+    if daily:  # fixed-horizon labels on every day (overlapping); start >= sample_start
+        X = X[X.index.get_level_values("date") >= weekly[0]]
+        labels = build_labels(u.returns, cfg.horizon, cfg.lag)
     lab = labels.reindex(X.index)
     y = lab - lab.groupby(level="date").transform("mean")  # demeaned target (PREREG §3)
     folds = walk_forward(weekly, days, cfg.split, period=period)
+    if daily:
+        from edge_autopsy.leaklab import unpurged_daily_fold
+
+        folds = [unpurged_daily_fold(f, days) for f in folds]
+    tuner = leak.tuner if leak is not None else tune
     preds, log = [], []
     for f in folds:
-        res = tune(model.factory, X, y, f, days, cfg.split, model.configs)
+        res = tuner(model.factory, X, y, f, days, cfg.split, model.configs)
         tr = X.index.get_level_values("date").isin(f.train_dates) & y.notna().to_numpy()
         te = X.index.get_level_values("date").isin(f.test_dates)
         refit = model.refit_params(res.best_trial) if model.refit_params else res.best_params
@@ -183,9 +196,14 @@ def run_experiment(
     phase: str = "dev",
     pre_registered: bool = False,
     notes: str = "",
+    leak=None,
 ) -> dict:
     if phase not in PHASES:
         raise ValueError(f"phase must be one of {PHASES}, got {phase!r}")
+    if leak is not None and phase != "leaklab":
+        raise ValueError("a leak (leaklab.Leak) can only run with phase='leaklab'")
+    if phase == "leaklab" and leak is None:
+        raise ValueError("phase 'leaklab' needs a leak (leaklab.Leak)")
     sp = cfg.split
     if phase == "holdout":
         holdout_guard()  # before any data is read or any file is written
@@ -213,7 +231,9 @@ def run_experiment(
         params, split, trials, r2 = model.params, {"scheme": "none (rule)"}, None, None
         n_trials = n_fits = 0
     else:
-        scores, pred, y, folds, trials = _walk_forward_scores(model, u, weekly, labels, cfg, period)
+        scores, pred, y, folds, trials = _walk_forward_scores(
+            model, u, weekly, labels, cfg, period, leak
+        )
         params = {**model.params, "grid": model.configs}
         split = {
             "scheme": sp.scheme,
@@ -229,6 +249,8 @@ def run_experiment(
     split["eval"] = [f"{lo:%Y-%m-%d}", f"{hi:%Y-%m-%d}"]
 
     w = construct_weights(scores, u.available.loc[scores.index], cfg.portfolio)
+    if leak is not None and leak.weights_hook is not None:
+        w = leak.weights_hook(w, u.returns.index)  # L1 only
     bt = run_backtest(w, u.returns, u.rf, cost=cost, lag=cfg.lag)
     g, n, rf = bt.gross.loc[ev], bt.net.loc[ev], u.rf.loc[ev]
     m = summarize(n, rf, turnover=bt.turnover, benchmark=b0.net.loc[ev])
@@ -277,5 +299,7 @@ def run_experiment(
         "pre_registered": pre_registered,
         "notes": notes,
     }
+    if leak is not None:
+        record["leak"] = {"kind": leak.kind, "description": leak.description}
     log_run(log_path, record, run_id=run_id)
     return {"run_id": run_id, **record}

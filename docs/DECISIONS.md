@@ -94,3 +94,78 @@ Dated record of every "why X not Y". The canonical, running log lives in `CLAUDE
   rolling; `tasks.py dev-models`). Determinism was checked on real data without logging extra
   trials (fold-1 XGB fit twice, bit-identical). The dev table is generated from the log, and
   each row is checked against its logged net Sharpe before it is printed.
+
+## P5 (2026-11-09)
+
+- **Every PSR / DSR input is a per-period (daily) Sharpe with Pearson kurtosis**, as in Bailey &
+  López de Prado. The DSR code reproduces their worked example (SR0 0.1132, DSR 0.9004).
+  Annualised (√252) Sharpe, and the bootstrap CIs on it, are for display only.
+- **DSR takes N separately from the trial Sharpes.** V[SR] uses ddof 1 and comes from the dev
+  rows, the only trials with a return series. N is reported both ways (distinct dev configs +
+  inner configs = 43; + inner fits = 3,885). Kouki chooses at P8. The reading matters: on dev,
+  momentum's DSR is 0.966 with N = 43 and 0.781 with N = 3,885.
+- **Bootstrap block length = ceil(Politis–White stationary), minimum 1, max over paired series.**
+  CIs are percentile CIs from 10,000 stationary-bootstrap reps. AR(1) coverage is 0.953 over
+  300 simulations.
+- **PBO counts a logit of exactly 0 as one half.** With an odd number of trials (9 dev rows),
+  the in-sample winner can land exactly on the out-of-sample median. The paper-literal `≤ 0`
+  then puts the null at (N+1)/2N = 0.556; this was confirmed by simulation (0.553 ± 0.014 at
+  N = 9). Counting ties as half restores 0.5. The literal value is reported next to it, and
+  blocks are `np.array_split` (sizes differ by ≤ 1 row) so that no data is dropped.
+- **SPA compares mean net daily returns against B0** (losses = −returns, per the roadmap), not
+  Sharpe ratios. The consistent p-value is the headline. Null size is 3.5 % over 200 simulated
+  worlds.
+- **PLAN §9.2 "noise: DSR < 0.5" is tested as a distribution, not one draw.** The best of N
+  noise trials sits near E[max] by construction. Over 500 null worlds, DSR < 0.5 in 55 % and
+  DSR ≥ 0.95 in 0 % (undeflated PSR ≥ 0.95 in 63 %). End to end on the noise world (22
+  single-feature rules, active gross returns): PSR 0.931 → DSR 0.490, PBO 0.747. Active
+  returns are used because the seed-12 market drew Sharpe −0.37 over the test window, which
+  made the absolute version pass trivially.
+- **Reading of dev PBO 0.169.** A low PBO means the in-sample ranking persists. It does not mean
+  an edge exists. The 9 dev rows are long-only and 0.91 correlated; momentum wins in-sample in
+  59 % of splits. SPA (p 0.153) and the paired Sharpe-difference CIs vs B0 (all include 0
+  except reversal, which is significantly worse) show no evidence that any model beats
+  buy-and-hold on dev. Pure noise passes H4 ("PBO < 0.5") about half the time, so H4 is weak
+  evidence on its own.
+
+## P6 (2026-11-09 → 2026-11-22)
+
+- **Every leak runs through the honest runner with one switch** (`run_experiment(phase="leaklab",
+  leak=...)`). The runner refuses a leak in any other phase and the leaklab phase without a
+  leak, so a leak can never become a dev or hold-out row. Leak rows don't count as DSR trials.
+- **PLAN L6 ("run 24 configs on the hold-out, report the max") was not run as written.** It
+  contradicts the sealed hold-out (Rule 4), and unsealing can't be undone. Kouki chose
+  (2026-11-10) to run the same selection on a dev pseudo-hold-out (2012–2016): the 12
+  pre-registered XGB configs × {expanding, rolling}, reporting the best net Sharpe on the same
+  window. The real hold-out is untouched.
+- **L1 = lag 0 and positions re-dated one day back**, so the signal day's own return is earned.
+  Lag 0 alone is not a look-ahead in this engine (fill at close t, earn t+1). The model is
+  unchanged, so L1 replays the honest scores. The replay was checked to reproduce the honest
+  daily file exactly.
+- **L2 was run as PLAN wrote it (`shift(-1)`), plus L2b (`shift(-2)`, the first earned day) at
+  Kouki's request.** Expected: L2 harmless under lag 1, as on i.i.d. synthetic data. Found: L2
+  inflates net Sharpe ×1.23 on real data, because industry returns are serially correlated, so
+  the fill day's return predicts the earned days. The one-day lag protects only when returns
+  have no autocorrelation.
+- **L3 replaces the causal features with full-sample per-asset time-series z-scores.** The
+  inflation therefore mixes the leak with a change of representation (ranks → z); a non-leaky
+  TS-z control was not run.
+- **L4 validates and early-stops on the outer test block.** **L5 trains on every day with fixed
+  5-day labels, purge 0, embargo 0**; trading and evaluation are unchanged, so the leak is the
+  only difference. In expanding walk-forward the overlap touches only each fold's last week,
+  so L5's small inflation (net ×1.08) is the expected size, not a failed injection.
+- **Each leak has a test that catches it** (`tests/unit/test_leaks_caught.py`): the same check
+  passes on the honest component and fails with the leak (strict xfail, so a check that stops
+  catching its leak turns the suite red). K1 catches L1, K2 catches L2/L2b/L3, K5 catches L4,
+  K3 catches L5, and a selection check catches L6 (the reported choice moves when the
+  evaluation window's returns are redrawn).
+- **L6's comparator is the honest run sliced to 2012–2016**, with its IC recomputed from saved
+  scores. The recomputation is checked against the logged full-window IC first. Honest IC on
+  that window is only 0.004, below all 12 fixed expanding configs. This was checked: per fold,
+  honest predictions rank-correlate 0.95–0.99 with the L6 run of the config it picked. The low
+  value comes from its 2015–16 pick (IC −0.06 that year, the same in the L6 run).
+- **Results (dev, net 10 bps; honest XGB-exp 0.445):** L1 0.668 (×1.50), L2 0.548 (×1.23),
+  L2b 3.323 (×7.47, IC 0.43), L3 0.520 (×1.17), L4 0.682 (×1.53), L5 0.480 (×1.08). L6 on
+  2012–2016: best of 24 is 0.960 vs honest 0.628 (×1.53) and a median trial of 0.596. Its PSR
+  is 0.983, but its DSR with its own 24 trials is 0.899, below the 0.95 bar: deflation catches
+  the best-of-N pick.
