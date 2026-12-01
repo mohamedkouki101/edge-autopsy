@@ -21,7 +21,7 @@ EV = slice(*EVAL)
 REPS = 200
 
 
-def _run(root, rid, model, edge, seed, trials=0, fits=0, chash=None, ev=EVAL, scheme="x"):
+def _run(root, rid, model, edge, seed, trials=0, fits=0, chash=None, ev=EVAL, scheme="x", **extra):
     rng = np.random.default_rng(seed)
     common = np.random.default_rng(99).normal(0.0004, 0.01, len(IDX))
     gross = pd.Series(common + edge + rng.normal(0, 0.004, len(IDX)), index=IDX)
@@ -40,6 +40,7 @@ def _run(root, rid, model, edge, seed, trials=0, fits=0, chash=None, ev=EVAL, sc
         "n_inner_trials": trials, "n_inner_fits": fits, "results_path": f"results/{rid}/",
         "metrics": {"sharpe_net": sharpe(net.loc[sl], RF.loc[sl])},
     }  # fmt: skip
+    row.update({("seed" if k == "log_seed" else k): v for k, v in extra.items()})
     with (root / "e.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
     return net.loc[EV]
@@ -137,3 +138,29 @@ def test_rejects_mismatched_windows_missing_benchmark_and_stale_logs(tmp_path):
     d.to_parquet(stale / "results" / "m" / "daily.parquet")
     with pytest.raises(ValueError, match="logged sharpe_net"):
         dev_stats(stale / "e.jsonl", stale, RF, reps=10)
+
+
+def test_seed_groups_enter_pbo_and_spa_as_their_seed_average(tmp_path):
+    """P7 (Q3 default): each seed is a row with its own CI/DSR; PBO and SPA see one series per
+    (model, scheme), the seed-average portfolio. Ablation rows are not in the trial set."""
+    b0 = _run(tmp_path, "b0", "equal_weight_bh", 0.0, 1, scheme="none (rule)")
+    ridge = _run(tmp_path, "ridge", "ridge", 0.0002, 3, trials=5)
+    seeds = [
+        _run(tmp_path, f"l{s}", "lstm", 0.0001, 10 + s, trials=4, scheme="expanding", log_seed=s)
+        for s in range(3)
+    ]
+    _run(tmp_path, "a9", "mlp", 0.0, 20, trials=2, scheme="expanding", log_seed=0, ablation="A9")
+    table, summary = dev_stats(tmp_path / "e.jsonl", tmp_path, RF, reps=REPS, seed=7)
+    assert table["label"].tolist() == [
+        "equal_weight_bh", "ridge (x)",
+        "lstm (expanding, seed 0)", "lstm (expanding, seed 1)", "lstm (expanding, seed 2)",
+    ]  # fmt: skip
+    assert summary["n_rows"] == 5 and summary["n_groups"] == 3
+    rf = RF.loc[EV]
+    avg = (seeds[0] + seeds[1] + seeds[2]) / 3
+    p = pbo_cscv(pd.DataFrame({"b": b0 - rf, "r": ridge - rf, "l": avg - rf}).to_numpy())
+    assert summary["pbo"] == pytest.approx(p["pbo"])
+    cols = ["ridge (x)", "lstm (expanding, 3-seed average)"]
+    s = spa_test(b0, pd.DataFrame(dict(zip(cols, [ridge, avg], strict=True))), reps=REPS, seed=7)
+    assert summary["spa_pvalue"] == pytest.approx(s["pvalue"])
+    assert summary["pbo_spa_series"] == ["equal_weight_bh", *cols]

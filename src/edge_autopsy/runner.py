@@ -197,6 +197,7 @@ def run_experiment(
     pre_registered: bool = False,
     notes: str = "",
     leak=None,
+    ablation: str | None = None,
 ) -> dict:
     if phase not in PHASES:
         raise ValueError(f"phase must be one of {PHASES}, got {phase!r}")
@@ -301,5 +302,7 @@ def run_experiment(
     }
     if leak is not None:
         record["leak"] = {"kind": leak.kind, "description": leak.description}
+    if ablation is not None:  # pre-registered ablation (PREREG §9): logged, not a dev trial
+        record["ablation"] = ablation
     log_run(log_path, record, run_id=run_id)
     return {"run_id": run_id, **record}

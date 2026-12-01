@@ -203,3 +203,11 @@ def test_final_refit_uses_the_models_refit_params_hook(panel, tmp_path):
     assert len(refits) == row["split"]["n_folds"] and all(p["refit"] == 3 for p in refits)
     trials = json.loads((tmp_path / row["results_path"] / "trials.json").read_text())
     assert all(t["refit_params"] == {"cols": ["mom5"], "refit": 3} for t in trials)
+
+
+def test_ablation_rows_carry_their_id_and_others_have_none(panel, tmp_path):
+    _run(MOMENTUM, panel, tmp_path)
+    _run(MOMENTUM, panel, tmp_path, ablation="A9")
+    a, b = _rows(tmp_path)
+    assert "ablation" not in a and b["ablation"] == "A9"
+    assert a["config_hash"] == b["config_hash"]  # same model and config; the tag is metadata

@@ -169,3 +169,34 @@ Dated record of every "why X not Y". The canonical, running log lives in `CLAUDE
   2012–2016: best of 24 is 0.960 vs honest 0.628 (×1.53) and a median trial of 0.596. Its PSR
   is 0.983, but its DSR with its own 24 trials is 0.899, below the 0.95 bar: deflation catches
   the best-of-N pick.
+
+## P7 (2026-11-29 → 2026-11-30)
+
+- **The LSTM sees no new information.** Its input at (t, asset) is the same 14 features at the
+  last L rebalance dates, oldest first, so the last step is exactly the tabular row (tested
+  exact on all 231,378 dev rows). One 168-column table built at L = 12 serves L = 4 as its
+  tail, and the same builder flattened at L = 4 feeds XGBoost in the A9 ablation.
+- **Settings the pre-registration left open were fixed before any real fit and never tuned:**
+  dropout on the last hidden state (torch's LSTM dropout is a no-op with one layer), batch
+  512, at most 200 epochs, early stop on validation MSE with patience 10 and the best epoch
+  restored, final refit for the mean inner best epoch, one CPU thread, torch reseeded per fit.
+- **Seeds 0–4, one dev row each.** The headline for PBO and SPA is the 5-seed-average
+  portfolio, and the seed range is always shown next to it. Counting seeds as trials (and
+  reading DSR per seed or on the average) is Kouki's call at P8. Per seed, DSR passes 0.95 for
+  3 of 5 expanding seeds and fails for 2, so a single-seed headline would be a lucky draw.
+- **A9 rows are ablations, not trials.** They are logged in the dev phase with
+  `ablation: "A9"` and left out of the trial set, PBO, SPA and T2.
+- **Results (dev, net 10 bps).** LSTM expanding: 0.560 mean over seeds (0.523–0.606),
+  seed-average 0.573. Rolling: 0.426. The comparators are ridge 0.550, momentum 0.582 and
+  B0 0.518. SPA vs B0 p = 0.164 and PBO 0.147: no model beats buy-and-hold on dev.
+- **A9 answer: the sequence adds nothing.** LSTM with L = 1 has the same seed-average (0.573).
+  Paired by seed, the full LSTM minus L = 1 averages −0.005 Sharpe, with signs mixed.
+  The gain from history goes to XGBoost instead (0.445 → 0.532 with 4 lags).
+- **Tried to break it.** The LSTM's daily net return correlates 0.94 with B0. On [B0 excess,
+  momentum − B0] it loads 1.01 and 0.49, and its alpha is 0.48 %/yr (NW t 0.60). It is a
+  market portfolio with a half-weight momentum tilt. Its edge over B0 comes from the 1990s,
+  and in 2010–16 it trails both B0 and momentum.
+- **Execution:** 21 runs as 7 single-thread workers from a frozen code snapshot, each writing
+  its own log. Rows were merged into experiments.jsonl in job order after matching each to its
+  planned config hash. The GPU was not used: the CPU torch build is pinned (determinism, N28),
+  and switching devices mid-study would have made the seeds non-reproducible across schemes.

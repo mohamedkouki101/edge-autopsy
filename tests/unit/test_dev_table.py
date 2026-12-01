@@ -15,7 +15,9 @@ IDX = pd.bdate_range("2000-01-03", periods=600, name="date")
 RF = pd.Series(0.0001, index=IDX)
 
 
-def _run(root, rid, model, scheme, seed, cost_bps=10.0, phase="dev", chash=None):
+def _run(
+    root, rid, model, scheme, seed, cost_bps=10.0, phase="dev", chash=None, log_seed=None, **extra
+):
     rng = np.random.default_rng(seed)
     gross = pd.Series(rng.normal(0.0006, 0.01, len(IDX)), index=IDX)
     traded = pd.Series(np.where(np.arange(len(IDX)) % 5 == 0, 0.4, 0.0), index=IDX)
@@ -34,6 +36,9 @@ def _run(root, rid, model, scheme, seed, cost_bps=10.0, phase="dev", chash=None)
                     "sharpe_gross": sharpe(gross.loc[ev], RF.loc[ev]), "ic_mean": 0.01,
                     "ic_t_nw": 1.0, "oos_r2": None, "turnover_ann": 20.0},
     }  # fmt: skip
+    row.update(extra)
+    if log_seed is not None:
+        row["seed"] = log_seed
     with (root / "e.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
     return gross, traded
@@ -82,3 +87,14 @@ def test_markdown_has_one_line_per_row_and_shows_missing_as_a_dash(tmp_path):
     md = to_markdown(cost_grid_table(tmp_path / "e.jsonl", tmp_path, RF, [10]))
     lines = md.strip().splitlines()
     assert len(lines) == 3 and lines[0].startswith("| ") and "—" in lines[2]
+
+
+def test_ablation_rows_stay_out_of_the_dev_table_and_seeds_are_labelled(tmp_path):
+    """P7: LSTM seeds are separate dev rows (labelled by seed); A9 rows are ablations."""
+    _run(tmp_path, "a", "lstm", "expanding", 1, log_seed=0)
+    _run(tmp_path, "b", "lstm", "expanding", 2, log_seed=1)
+    _run(tmp_path, "c", "xgb", "expanding", 3, log_seed=20261106)
+    _run(tmp_path, "d", "mlp", "expanding", 4, log_seed=0, ablation="A9")
+    t = cost_grid_table(tmp_path / "e.jsonl", tmp_path, RF, [10])
+    assert t["label"].tolist() == [
+        "lstm (expanding, seed 0)", "lstm (expanding, seed 1)", "xgb (expanding)"]  # fmt: skip

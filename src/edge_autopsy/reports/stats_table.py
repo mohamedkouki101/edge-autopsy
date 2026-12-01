@@ -8,6 +8,9 @@ excess returns over rf; the B0 benchmark is the `equal_weight_bh` row.
 - Per row: annualised net Sharpe with stationary-bootstrap 95 % CI, Lo-adjusted Sharpe, PSR
   (vs 0), DSR under both trial-count readings, paired Sharpe difference vs B0 with its CI.
 - Summary: PBO (CSCV, 16 blocks) over all dev rows; SPA (consistent p) and StepM vs B0.
+  A (model, scheme) logged with several seeds (P7 LSTM) enters PBO and SPA once, as the
+  daily return of its seed-average portfolio (P7 ruling Q3); its seeds keep their own rows.
+  Ablation rows (`ablation` set) are not in the trial set.
 
 DSR trial count N (PREREGISTRATION §8: distinct dev configs "plus all inner tuning trials").
 Both readings are reported and neither is chosen here (Kouki decides at P8):
@@ -25,18 +28,13 @@ import numpy as np
 import pandas as pd
 
 from edge_autopsy.metrics import sharpe
-from edge_autopsy.reports.tables import _dev_rows
+from edge_autopsy.reports.tables import _base_label, _dev_rows, _labels
 from edge_autopsy.stats.bootstrap import DEFAULT_REPS, sharpe_ci, sharpe_diff_ci
 from edge_autopsy.stats.pbo import pbo_cscv
 from edge_autopsy.stats.sharpe import deflated_sharpe, lo_adjusted_sharpe, moments, psr
 from edge_autopsy.stats.spa import spa_test
 
 BENCHMARK_MODEL = "equal_weight_bh"
-
-
-def _label(r: dict) -> str:
-    scheme = r["split"].get("scheme", "")
-    return r["model"] if scheme.startswith("none") else f"{r['model']} ({scheme})"
 
 
 def dev_stats(
@@ -79,12 +77,13 @@ def dev_stats(
     sr_trials = np.array([mom[r["run_id"]]["sr"] for r in rows])
     b_id = bench[0]["run_id"]
 
+    labels = dict(zip((r["run_id"] for r in rows), _labels(rows), strict=True))
     out = []
     for r in rows:
         rid, mo, net = r["run_id"], mom[r["run_id"]], nets[r["run_id"]]
         ci = sharpe_ci(net, rfe, reps=reps, seed=seed)
         row = {
-            "label": _label(r),
+            "label": labels[rid],
             "run_id": rid,
             "sharpe_net": ci["estimate"],
             "ci_lo": ci["lo"],
@@ -108,15 +107,25 @@ def dev_stats(
         out.append(row)
     table = pd.DataFrame(out)
 
-    excess = pd.DataFrame({r["run_id"]: nets[r["run_id"]] - rfe for r in rows})
-    pbo = pbo_cscv(excess.to_numpy())
-    others = [r for r in rows if r["run_id"] != b_id]
-    models = pd.DataFrame({_label(r): nets[r["run_id"]] for r in others})
-    spa = spa_test(nets[b_id], models, reps=reps, seed=seed)
+    groups: dict[str, list[str]] = {}  # (model, scheme) -> run_ids, in log order
+    for r in rows:
+        groups.setdefault(_base_label(r), []).append(r["run_id"])
+    series: dict[str, pd.Series] = {}
+    for name, ids in groups.items():
+        if len(ids) == 1:
+            series[labels[ids[0]]] = nets[ids[0]]
+        else:
+            series[f"{name[:-1]}, {len(ids)}-seed average)"] = sum(nets[i] for i in ids) / len(ids)
+    b_name = labels[b_id]
+    pbo = pbo_cscv(pd.DataFrame({k: v - rfe for k, v in series.items()}).to_numpy())
+    models = pd.DataFrame({k: v for k, v in series.items() if k != b_name})
+    spa = spa_test(series[b_name], models, reps=reps, seed=seed)
     summary = {
         "eval": [lo, hi],
         "T": len(idx),
         "n_rows": n_rows,
+        "n_groups": len(groups),
+        "pbo_spa_series": list(series),
         "N_configs": n_configs,
         "N_fits": n_fits,
         "var_sr_daily": float(np.var(sr_trials, ddof=1)),
@@ -128,7 +137,7 @@ def dev_stats(
         "spa_pvalues": spa["pvalues"],
         "spa_superior": spa["superior_models"],
         "spa_block": spa["block"],
-        "benchmark": _label(bench[0]),
+        "benchmark": b_name,
         "reps": reps,
         "seed": seed,
     }

@@ -1,0 +1,5018 @@
+[
+ {
+  "test_start": "1980-01-04",
+  "test_end": "1980-12-26",
+  "train_end": "1979-12-21",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 54
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.10184458398744112,
+     0.06767660910518054,
+     0.04912398921832885
+    ],
+    "mean_ic": 0.0728817274369835,
+    "fit_info": [
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.00018733550678007305
+     },
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.00026084177079610527
+     },
+     {
+      "best_epoch": 63,
+      "epochs_run": 73,
+      "best_val_mse": 0.00024454714730381966
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.09152668759811615,
+     0.037692307692307706,
+     0.0610897189064305
+    ],
+    "mean_ic": 0.06343623806561811,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.000187935889698565
+     },
+     {
+      "best_epoch": 15,
+      "epochs_run": 25,
+      "best_val_mse": 0.0002620857849251479
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.0002441444084979594
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.09907770800627944,
+     0.052974882260596545,
+     0.05308432807085099
+    ],
+    "mean_ic": 0.06837897277924232,
+    "fit_info": [
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.00018836691742762923
+     },
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.00026136438827961683
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0002454559726174921
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.07939167974882261,
+     0.03187990580847724,
+     0.058800539083557944
+    ],
+    "mean_ic": 0.05669070821361927,
+    "fit_info": [
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00018820783589035273
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.00026267021894454956
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.0002447065489832312
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1981-01-02",
+  "test_end": "1981-12-24",
+  "train_end": "1980-12-19",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 47
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07081632653061226,
+     0.04150313971742543,
+     0.08868117058144012
+    ],
+    "mean_ic": 0.06700021227649261,
+    "fit_info": [
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.00026122850249521434
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00023977151431608945
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.0004857362655457109
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0502629513343799,
+     0.051644427001569876,
+     0.08118983442433578
+    ],
+    "mean_ic": 0.06103240425342852,
+    "fit_info": [
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.00026196398539468646
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00023958730162121356
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.0004855301231145859
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.06111263736263736,
+     0.03369505494505495,
+     0.0903889102810936
+    ],
+    "mean_ic": 0.06173220086292863,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.0002613324031699449
+     },
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0002402550890110433
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.0004861190100200474
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04906985871271585,
+     0.031536499215070665,
+     0.07575856757797457
+    ],
+    "mean_ic": 0.052121641835253696,
+    "fit_info": [
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0002622633473947644
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00024044558813329786
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0004860327171627432
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1981-12-31",
+  "test_end": "1982-12-23",
+  "train_end": "1981-12-18",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 25
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.03875981161695448,
+     0.08339285714285713,
+     -0.017448979591836732
+    ],
+    "mean_ic": 0.03490122972265829,
+    "fit_info": [
+     {
+      "best_epoch": 61,
+      "epochs_run": 71,
+      "best_val_mse": 0.00023958105884958059
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.0004880520864389837
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.0003807489119935781
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04007064364207223,
+     0.08341640502354787,
+     0.021289949942241045
+    ],
+    "mean_ic": 0.048258999535953716,
+    "fit_info": [
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.0002400696830591187
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.00048727853572927415
+     },
+     {
+      "best_epoch": 9,
+      "epochs_run": 19,
+      "best_val_mse": 0.0003789319016505033
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.02979984301412874,
+     0.08767857142857144,
+     -0.015298421255294561
+    ],
+    "mean_ic": 0.03405999772913521,
+    "fit_info": [
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.00024060365103650838
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.00048827301361598074
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.0003807675384450704
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04365580847723706,
+     0.08945447409733125,
+     0.03890450519830574
+    ],
+    "mean_ic": 0.05733826259095801,
+    "fit_info": [
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00023953369236551225
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.00048713566502556205
+     },
+     {
+      "best_epoch": 10,
+      "epochs_run": 20,
+      "best_val_mse": 0.000378576572984457
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1982-12-31",
+  "test_end": "1983-12-23",
+  "train_end": "1982-12-17",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 19
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.08858124018838305,
+     -0.009633045525902677,
+     0.06117828263380824
+    ],
+    "mean_ic": 0.04670882576542954,
+    "fit_info": [
+     {
+      "best_epoch": 72,
+      "epochs_run": 82,
+      "best_val_mse": 0.0004880847118329257
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.00038407486863434315
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005307520041242242
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.08330847723704865,
+     0.02395015698587126,
+     0.07969580284944165
+    ],
+    "mean_ic": 0.06231814569078719,
+    "fit_info": [
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0004867549578193575
+     },
+     {
+      "best_epoch": 6,
+      "epochs_run": 16,
+      "best_val_mse": 0.00038294930709525943
+     },
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.0005293351714499295
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.09307496075353218,
+     -0.007607927786499223,
+     0.05798613785136697
+    ],
+    "mean_ic": 0.04781772360613331,
+    "fit_info": [
+     {
+      "best_epoch": 61,
+      "epochs_run": 71,
+      "best_val_mse": 0.0004885641392320395
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.000383961625630036
+     },
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.000531434896402061
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0869014913657771,
+     0.042364599686028244,
+     0.08194455140546786
+    ],
+    "mean_ic": 0.07040354748575774,
+    "fit_info": [
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0004868499527219683
+     },
+     {
+      "best_epoch": 6,
+      "epochs_run": 16,
+      "best_val_mse": 0.000382858095690608
+     },
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.0005288698594085872
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1983-12-30",
+  "test_end": "1984-12-21",
+  "train_end": "1983-12-16",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 19
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.013365384615384621,
+     0.042605965463108325,
+     0.013806314978821708
+    ],
+    "mean_ic": 0.014348965275515138,
+    "fit_info": [
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.0003848441119771451
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0005312325665727258
+     },
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.0004240920243319124
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.02520211930926216,
+     0.07179748822605966,
+     -0.028186368887177533
+    ],
+    "mean_ic": 0.0229377462160481,
+    "fit_info": [
+     {
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "best_val_mse": 0.00038251496152952313
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005291646812111139
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0004250587953720242
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.019301412872841452,
+     0.033218210361067486,
+     0.011919522525991528
+    ],
+    "mean_ic": 0.008612106671405854,
+    "fit_info": [
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.0003855293325614184
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0005318034673109651
+     },
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0004240609996486455
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04278461829116785,
+     0.07191915227629513,
+     -0.029405082787832115
+    ],
+    "mean_ic": 0.02843289592654362,
+    "fit_info": [
+     {
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "best_val_mse": 0.0003820548299700022
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005292025743983686
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.00042556104017421603
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1984-12-28",
+  "test_end": "1985-12-20",
+  "train_end": "1984-12-14",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 27
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.031240188383045524,
+     0.025255102040816328,
+     0.0628167115902965
+    ],
+    "mean_ic": 0.03977066733805278,
+    "fit_info": [
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005330522544682026
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00042763762758113444
+     },
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.00028588922577910125
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05415031397174254,
+     -0.011925039246467824,
+     0.08170773969965343
+    ],
+    "mean_ic": 0.04131100480830938,
+    "fit_info": [
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.000530396937392652
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.000428861181717366
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00028514358564279974
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.017941522762951332,
+     0.022604003139717412,
+     0.06628994994224105
+    ],
+    "mean_ic": 0.035611825281636596,
+    "fit_info": [
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005337494658306241
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.000427555525675416
+     },
+     {
+      "best_epoch": 70,
+      "epochs_run": 80,
+      "best_val_mse": 0.00028554798336699605
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.054505494505494516,
+     -0.019784144427001566,
+     0.06653638814016172
+    ],
+    "mean_ic": 0.033752579406218224,
+    "fit_info": [
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0005295092123560607
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00042936051613651216
+     },
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.00028523130458779633
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1985-12-27",
+  "test_end": "1986-12-19",
+  "train_end": "1985-12-13",
+  "best_params": {
+   "L": 12,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 16,
+   "n_epochs": 41
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.022988618524332795,
+     0.06322213500784929,
+     0.03596072391220639
+    ],
+    "mean_ic": 0.04072382581479616,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00042792808380909264
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.00028594236937351525
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0002462112461216748
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0012990580847723717,
+     0.08460164835164835,
+     0.031341932999614935
+    ],
+    "mean_ic": 0.03908087981201189,
+    "fit_info": [
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00042858667438849807
+     },
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.000285207643173635
+     },
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.00024737115018069744
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.022129120879120872,
+     0.06669348508634222,
+     0.03957258375048133
+    ],
+    "mean_ic": 0.04279839657198148,
+    "fit_info": [
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00042787802522070706
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0002858673396985978
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.00024602675694040954
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.006181318681318681,
+     0.08762362637362636,
+     0.04140161725067385
+    ],
+    "mean_ic": 0.04094797498099384,
+    "fit_info": [
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00042936106910929084
+     },
+     {
+      "best_epoch": 78,
+      "epochs_run": 88,
+      "best_val_mse": 0.00028390323859639466
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00024728846619836986
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1986-12-26",
+  "test_end": "1987-12-18",
+  "train_end": "1986-12-12",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 36
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.044784144427001564,
+     0.04248233908948195,
+     0.03521178282633809
+    ],
+    "mean_ic": 0.04082608878094054,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.0002861421671696007
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0002460838877595961
+     },
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.0003451061202213168
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06911302982731554,
+     0.03232142857142857,
+     0.036461301501732775
+    ],
+    "mean_ic": 0.045965253300158965,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0002856961218640208
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.0002468406455591321
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.00034496132866479456
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.05125000000000001,
+     0.056008634222919934,
+     0.027564497497112057
+    ],
+    "mean_ic": 0.04494104390667734,
+    "fit_info": [
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.0002860033418983221
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.0002458060916978866
+     },
+     {
+      "best_epoch": 59,
+      "epochs_run": 69,
+      "best_val_mse": 0.00034556043101474643
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05587912087912087,
+     0.04957417582417582,
+     0.03140354254909511
+    ],
+    "mean_ic": 0.04561894641746394,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0002863241243176162
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00024670318816788495
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.00034520539338700473
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1987-12-24",
+  "test_end": "1988-12-16",
+  "train_end": "1987-12-11",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 36
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.027709968602825756,
+     0.039485871271585544,
+     0.021480554485945318
+    ],
+    "mean_ic": 0.029558798120118874,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.00024606555234640837
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00034820009022951126
+     },
+     {
+      "best_epoch": 72,
+      "epochs_run": 82,
+      "best_val_mse": 0.0006242471281439066
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.037929748822605976,
+     0.03791012558869702,
+     0.012354639969195216
+    ],
+    "mean_ic": 0.02939817146016607,
+    "fit_info": [
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.0002468441962264478
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0003480511368252337
+     },
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.0006187607650645077
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.031130298273155412,
+     0.03460361067503925,
+     0.024035425490951095
+    ],
+    "mean_ic": 0.029923111479715252,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.00024597387528046966
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00034842509194277227
+     },
+     {
+      "best_epoch": 83,
+      "epochs_run": 93,
+      "best_val_mse": 0.0006240673246793449
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04455259026687598,
+     0.03405219780219781,
+     0.021272622256449734
+    ],
+    "mean_ic": 0.03329247010850784,
+    "fit_info": [
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.00024719530483707786
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.0003482822794467211
+     },
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.0006192027358338237
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1988-12-23",
+  "test_end": "1989-12-15",
+  "train_end": "1988-12-09",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 53
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.019682103610675038,
+     0.015781004709576146,
+     0.012768579129765105
+    ],
+    "mean_ic": 0.016077229150005427,
+    "fit_info": [
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0003486706700641662
+     },
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0006366617744788527
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.00024133792612701654
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.03364992150706436,
+     0.014882260596546305,
+     -0.012945706584520605
+    ],
+    "mean_ic": 0.011862158506363353,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.00034848350333049893
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0006181572680361569
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0002413509355392307
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.015714285714285715,
+     0.018235871271585557,
+     0.014112437427801303
+    ],
+    "mean_ic": 0.016020864804557524,
+    "fit_info": [
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00034949759719893336
+     },
+     {
+      "best_epoch": 87,
+      "epochs_run": 97,
+      "best_val_mse": 0.0006230794242583215
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.00024157992447726429
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.02111569336023877,
+     0.020243328100470952,
+     -0.015138621486330384
+    ],
+    "mean_ic": 0.008740133324793113,
+    "fit_info": [
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0003484252083580941
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0006180685595609248
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00024144248163793236
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1989-12-22",
+  "test_end": "1990-12-14",
+  "train_end": "1989-12-08",
+  "best_params": {
+   "L": 12,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 16,
+   "n_epochs": 60
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.003612637362637368,
+     0.0391699372056515,
+     0.0706507508663843
+    ],
+    "mean_ic": 0.035402683569799476,
+    "fit_info": [
+     {
+      "best_epoch": 73,
+      "epochs_run": 83,
+      "best_val_mse": 0.0006324272835627198
+     },
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.00024239133927039802
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00023441082157660276
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0012892464678179011,
+     0.013012166405023552,
+     0.05568925683480941
+    ],
+    "mean_ic": 0.02333022323588362,
+    "fit_info": [
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0006192153668962419
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00024305346596520394
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00023453711764886975
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.0060027472527472555,
+     0.039664442700157,
+     0.06813246053138237
+    ],
+    "mean_ic": 0.03793321682809555,
+    "fit_info": [
+     {
+      "best_epoch": 73,
+      "epochs_run": 83,
+      "best_val_mse": 0.0006427355692721903
+     },
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.00024251099966932088
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00023447751300409436
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.006932888540031397,
+     0.0063441915227629535,
+     0.058153638814016174
+    ],
+    "mean_ic": 0.023810239625603507,
+    "fit_info": [
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0006194739253260195
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.00024282088270410895
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00023446114209946245
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1990-12-21",
+  "test_end": "1991-12-13",
+  "train_end": "1990-12-07",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 54
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.05630690737833594,
+     0.0610204081632653,
+     0.0597112052368117
+    ],
+    "mean_ic": 0.05901284025947098,
+    "fit_info": [
+     {
+      "best_epoch": 62,
+      "epochs_run": 72,
+      "best_val_mse": 0.00024196389131247997
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00023124496510718018
+     },
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0004069072019774467
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.00997645211930925,
+     0.04100274725274727,
+     0.08832306507508667
+    ],
+    "mean_ic": 0.046434088149047724,
+    "fit_info": [
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.00024332318571396172
+     },
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0002319479244761169
+     },
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0004057455516885966
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.05160321821036107,
+     0.052974882260596545,
+     0.057649210627647295
+    ],
+    "mean_ic": 0.05407577036620164,
+    "fit_info": [
+     {
+      "best_epoch": 62,
+      "epochs_run": 72,
+      "best_val_mse": 0.0002417210052954033
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00023204546596389264
+     },
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0004067232657689601
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.023767660910518056,
+     0.04341051805337521,
+     0.08791297651135926
+    ],
+    "mean_ic": 0.05169705182508418,
+    "fit_info": [
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0002432714682072401
+     },
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.00023214715474750847
+     },
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0004055046592839062
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1991-12-20",
+  "test_end": "1992-12-11",
+  "train_end": "1991-12-06",
+  "best_params": {
+   "L": 12,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 16,
+   "n_epochs": 45
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.06279631083202511,
+     0.061381475667189954,
+     0.08428186368887178
+    ],
+    "mean_ic": 0.06948655006269562,
+    "fit_info": [
+     {
+      "best_epoch": 27,
+      "epochs_run": 37,
+      "best_val_mse": 0.00023113218776416034
+     },
+     {
+      "best_epoch": 48,
+      "epochs_run": 58,
+      "best_val_mse": 0.00041032725130207837
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.00037392452941276133
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06647370486656201,
+     0.08409536891679746,
+     0.08010781671159031
+    ],
+    "mean_ic": 0.07689229683164993,
+    "fit_info": [
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.00023077458899933845
+     },
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0004084759275428951
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00037371303187683225
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07810243328100472,
+     0.06877943485086344,
+     0.09054100885637274
+    ],
+    "mean_ic": 0.0791409589960803,
+    "fit_info": [
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00023073477495927364
+     },
+     {
+      "best_epoch": 48,
+      "epochs_run": 58,
+      "best_val_mse": 0.00040989098488353193
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0003738456289283931
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.07417582417582419,
+     0.07712519623233909,
+     0.057649210627647295
+    ],
+    "mean_ic": 0.06965007701193686,
+    "fit_info": [
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.00023078147205524147
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00040850366349332035
+     },
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.00037406652700155973
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1992-12-18",
+  "test_end": "1993-12-10",
+  "train_end": "1992-12-04",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 17
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.05552394034536891,
+     0.07520408163265306,
+     0.07691952252599155
+    ],
+    "mean_ic": 0.06921584816800451,
+    "fit_info": [
+     {
+      "best_epoch": 76,
+      "epochs_run": 86,
+      "best_val_mse": 0.000409061525715515
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0003740732208825648
+     },
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0003696716739796102
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.07416012558869702,
+     0.07494897959183673,
+     0.06485175202156333
+    ],
+    "mean_ic": 0.07132028573403236,
+    "fit_info": [
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.00040862811147235334
+     },
+     {
+      "best_epoch": 12,
+      "epochs_run": 22,
+      "best_val_mse": 0.0003736946382559836
+     },
+     {
+      "best_epoch": 11,
+      "epochs_run": 21,
+      "best_val_mse": 0.0003697854408528656
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.04154827315541602,
+     0.07623037676609107,
+     0.07279360800924142
+    ],
+    "mean_ic": 0.06352408597691617,
+    "fit_info": [
+     {
+      "best_epoch": 59,
+      "epochs_run": 69,
+      "best_val_mse": 0.00040955099393613636
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00037340784911066294
+     },
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0003702191752381623
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.08358320251177392,
+     0.045574960753532186,
+     0.05720254139391606
+    ],
+    "mean_ic": 0.06212023488640739,
+    "fit_info": [
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0004084302927367389
+     },
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.0003741082618944347
+     },
+     {
+      "best_epoch": 11,
+      "epochs_run": 21,
+      "best_val_mse": 0.0003703892871271819
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1993-12-17",
+  "test_end": "1994-12-09",
+  "train_end": "1993-12-03",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 56
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.05988422291993718,
+     0.08263147566718997,
+     0.0672834039276088
+    ],
+    "mean_ic": 0.06993303417157865,
+    "fit_info": [
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.00037392741069197655
+     },
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.0003722185210790485
+     },
+     {
+      "best_epoch": 70,
+      "epochs_run": 80,
+      "best_val_mse": 0.00041333684930577874
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06330455259026688,
+     0.07051609105180534,
+     0.07512706969580284
+    ],
+    "mean_ic": 0.06964923777929168,
+    "fit_info": [
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.0003736286598723382
+     },
+     {
+      "best_epoch": 11,
+      "epochs_run": 21,
+      "best_val_mse": 0.00037247114232741296
+     },
+     {
+      "best_epoch": 108,
+      "epochs_run": 118,
+      "best_val_mse": 0.00041139000677503645
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07456240188383045,
+     0.08157378335949766,
+     0.049655371582595295
+    ],
+    "mean_ic": 0.06859718560864114,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.00037337635876610875
+     },
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.0003726450086105615
+     },
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.00041434678132645786
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.041932888540031396,
+     0.0579572213500785,
+     0.055471698113207554
+    ],
+    "mean_ic": 0.05178726933443915,
+    "fit_info": [
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.000373964780010283
+     },
+     {
+      "best_epoch": 11,
+      "epochs_run": 21,
+      "best_val_mse": 0.0003729621530510485
+     },
+     {
+      "best_epoch": 56,
+      "epochs_run": 66,
+      "best_val_mse": 0.00041365798097103834
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1994-12-16",
+  "test_end": "1995-12-08",
+  "train_end": "1994-12-02",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 53
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.08248233908948197,
+     0.06958006279434852,
+     0.016767423950712367
+    ],
+    "mean_ic": 0.05627660861151428,
+    "fit_info": [
+     {
+      "best_epoch": 73,
+      "epochs_run": 83,
+      "best_val_mse": 0.0003721291432157159
+     },
+     {
+      "best_epoch": 56,
+      "epochs_run": 66,
+      "best_val_mse": 0.0004103101382497698
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.00025717628886923194
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06618916797488227,
+     0.07880102040816327,
+     0.029661147477859074
+    ],
+    "mean_ic": 0.058217111953634874,
+    "fit_info": [
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.0003724333946593106
+     },
+     {
+      "best_epoch": 122,
+      "epochs_run": 132,
+      "best_val_mse": 0.00040706631261855364
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.00025709456531330943
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07215070643642073,
+     0.05699568288854003,
+     0.013688871775125143
+    ],
+    "mean_ic": 0.04761175370002863,
+    "fit_info": [
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0003731538017746061
+     },
+     {
+      "best_epoch": 56,
+      "epochs_run": 66,
+      "best_val_mse": 0.00041063703247345984
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.00025718225515447557
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.056177394034536914,
+     0.04531200941915228,
+     0.022989988448209472
+    ],
+    "mean_ic": 0.04149313063396622,
+    "fit_info": [
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.0003726540307980031
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.00041128319571726024
+     },
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.00025706380256451666
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1995-12-15",
+  "test_end": "1996-12-06",
+  "train_end": "1995-12-01",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 56
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.062364599686028255,
+     0.028806907378335963,
+     0.05087793608009242
+    ],
+    "mean_ic": 0.04734981438148555,
+    "fit_info": [
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.00041053962195292115
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00025662232656031847
+     },
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0002922819694504142
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04195643642072214,
+     0.038591051805337534,
+     0.045810550635348495
+    ],
+    "mean_ic": 0.04211934628713606,
+    "fit_info": [
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.00041131555917672813
+     },
+     {
+      "best_epoch": 13,
+      "epochs_run": 23,
+      "best_val_mse": 0.0002567927585914731
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.0002932412317022681
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.04968995290423862,
+     0.02604591836734695,
+     0.04798421255294571
+    ],
+    "mean_ic": 0.04124002794151043,
+    "fit_info": [
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.000410988723160699
+     },
+     {
+      "best_epoch": 54,
+      "epochs_run": 64,
+      "best_val_mse": 0.0002566583571024239
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.00029272897518239915
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05185635792778649,
+     0.03358516483516484,
+     0.04241817481709666
+    ],
+    "mean_ic": 0.04261989919334933,
+    "fit_info": [
+     {
+      "best_epoch": 68,
+      "epochs_run": 78,
+      "best_val_mse": 0.00041023059748113155
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0002564397582318634
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00029292682302184403
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1996-12-13",
+  "test_end": "1997-12-05",
+  "train_end": "1996-11-29",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 41
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.024964678178963896,
+     0.05229984301412872,
+     0.03953985367731997
+    ],
+    "mean_ic": 0.03893479162347086,
+    "fit_info": [
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.0002568144118413329
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.0002930660848505795
+     },
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.00031393440440297127
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04450353218210361,
+     0.05343014128728415,
+     0.045084713130535234
+    ],
+    "mean_ic": 0.047672795533307666,
+    "fit_info": [
+     {
+      "best_epoch": 13,
+      "epochs_run": 23,
+      "best_val_mse": 0.00025681621627882123
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.00029324335628189147
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.0003138156025670469
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.018163265306122455,
+     0.05313579277864993,
+     0.035548710050057754
+    ],
+    "mean_ic": 0.03561592271161004,
+    "fit_info": [
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.00025700003607198596
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.00029305965290404856
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.0003144357178825885
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04317111459968603,
+     0.06210164835164834,
+     0.04055833654216404
+    ],
+    "mean_ic": 0.0486103664978328,
+    "fit_info": [
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.00025591306621208787
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0002930327027570456
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00031392156961373985
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1997-12-12",
+  "test_end": "1998-12-04",
+  "train_end": "1997-11-28",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 35
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.0709085557299843,
+     0.035763343799058094,
+     0.04737581825182904
+    ],
+    "mean_ic": 0.051349239260290475,
+    "fit_info": [
+     {
+      "best_epoch": 52,
+      "epochs_run": 62,
+      "best_val_mse": 0.00029256846755743027
+     },
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0003114478022325784
+     },
+     {
+      "best_epoch": 55,
+      "epochs_run": 65,
+      "best_val_mse": 0.00039033807115629315
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06246664050235477,
+     0.04739403453689169,
+     0.050754716981132084
+    ],
+    "mean_ic": 0.05353846400679285,
+    "fit_info": [
+     {
+      "best_epoch": 15,
+      "epochs_run": 25,
+      "best_val_mse": 0.00029371996060945094
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.00031142416992224753
+     },
+     {
+      "best_epoch": 67,
+      "epochs_run": 77,
+      "best_val_mse": 0.0003896754642482847
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.06159733124018836,
+     0.031717032967032974,
+     0.030425490951097416
+    ],
+    "mean_ic": 0.04124661838610625,
+    "fit_info": [
+     {
+      "best_epoch": 38,
+      "epochs_run": 48,
+      "best_val_mse": 0.000292743556201458
+     },
+     {
+      "best_epoch": 68,
+      "epochs_run": 78,
+      "best_val_mse": 0.0003113687562290579
+     },
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.00039101100992411375
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06548665620094193,
+     0.047352825745682885,
+     0.0469118213323065
+    ],
+    "mean_ic": 0.053250434426310445,
+    "fit_info": [
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.00029284373158589005
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0003113545826636255
+     },
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.00038994534406811
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1998-12-11",
+  "test_end": "1999-12-03",
+  "train_end": "1998-11-27",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 38
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.029817503924646774,
+     0.047533359497645214,
+     0.041199460916442034
+    ],
+    "mean_ic": 0.03951677477957801,
+    "fit_info": [
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.00031193174072541296
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.0003833985247183591
+     },
+     {
+      "best_epoch": 48,
+      "epochs_run": 58,
+      "best_val_mse": 0.0007657441892661154
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06131671899529044,
+     0.0561813186813187,
+     0.057870619946091634
+    ],
+    "mean_ic": 0.05845621920756692,
+    "fit_info": [
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.0003120813053101301
+     },
+     {
+      "best_epoch": 57,
+      "epochs_run": 67,
+      "best_val_mse": 0.0003825327439699322
+     },
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0007599482778459787
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.030863422291993715,
+     0.03729003139717425,
+     0.07031382364266461
+    ],
+    "mean_ic": 0.046155759110610865,
+    "fit_info": [
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.00031164390384219587
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.0003837895055767149
+     },
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0007629284518770874
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.058516483516483524,
+     0.05240580847723707,
+     0.05820754716981131
+    ],
+    "mean_ic": 0.05637661305451063,
+    "fit_info": [
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.00031216428033076227
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.00038246330223046243
+     },
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0007595414062961936
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "1999-12-10",
+  "test_end": "2000-12-01",
+  "train_end": "1999-11-26",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 44
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.04407182103610675,
+     0.05082221350078494,
+     0.09934732383519447
+    ],
+    "mean_ic": 0.06474711945736206,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00038359969039447606
+     },
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0007609509048052132
+     },
+     {
+      "best_epoch": 62,
+      "epochs_run": 72,
+      "best_val_mse": 0.0012511821696534753
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.058090659340659344,
+     0.06702511773940345,
+     0.09444166345783599
+    ],
+    "mean_ic": 0.07318581351263292,
+    "fit_info": [
+     {
+      "best_epoch": 55,
+      "epochs_run": 65,
+      "best_val_mse": 0.00038273780955933034
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0007552386377938092
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0012528456281870604
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.035001962323390895,
+     0.06893642072213502,
+     0.09669811320754715
+    ],
+    "mean_ic": 0.06687883208435769,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0003839926212094724
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.0007593578775413334
+     },
+     {
+      "best_epoch": 62,
+      "epochs_run": 72,
+      "best_val_mse": 0.0012501128949224949
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05895604395604395,
+     0.06885989010989012,
+     0.10567963034270311
+    ],
+    "mean_ic": 0.07783185480287906,
+    "fit_info": [
+     {
+      "best_epoch": 55,
+      "epochs_run": 65,
+      "best_val_mse": 0.0003821055870503187
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0007552409078925848
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0012519932352006435
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2000-12-08",
+  "test_end": "2001-11-30",
+  "train_end": "2000-11-24",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 32
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.03930337519623236,
+     0.08485282574568288,
+     0.010575664227955327
+    ],
+    "mean_ic": 0.04491062172329019,
+    "fit_info": [
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0007747474010102451
+     },
+     {
+      "best_epoch": 77,
+      "epochs_run": 87,
+      "best_val_mse": 0.0012549483217298985
+     },
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.0014797134790569544
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05469387755102039,
+     0.08660910518053376,
+     0.0430631497882172
+    ],
+    "mean_ic": 0.06145537750659045,
+    "fit_info": [
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0007583260885439813
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012580390321090817
+     },
+     {
+      "best_epoch": 9,
+      "epochs_run": 19,
+      "best_val_mse": 0.001471805851906538
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.0534065934065934,
+     0.10999215070643643,
+     0.011043511744320368
+    ],
+    "mean_ic": 0.058147418619116736,
+    "fit_info": [
+     {
+      "best_epoch": 57,
+      "epochs_run": 67,
+      "best_val_mse": 0.0007754558464512229
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0012561760377138853
+     },
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.001481741783209145
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05188186813186814,
+     0.10241365777080065,
+     0.03748556026184059
+    ],
+    "mean_ic": 0.06392702872150313,
+    "fit_info": [
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0007603395497426391
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0012563021155074239
+     },
+     {
+      "best_epoch": 9,
+      "epochs_run": 19,
+      "best_val_mse": 0.001473745214752853
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2001-12-07",
+  "test_end": "2002-11-29",
+  "train_end": "2001-11-23",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 22
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.08615188383045529,
+     0.01665423861852434,
+     -0.002876395841355411
+    ],
+    "mean_ic": 0.03330990886920807,
+    "fit_info": [
+     {
+      "best_epoch": 77,
+      "epochs_run": 87,
+      "best_val_mse": 0.0012566326186060905
+     },
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.001472640666179359
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0012701258528977633
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0948920722135008,
+     0.052782574568288845,
+     -0.002008086253369262
+    ],
+    "mean_ic": 0.04855552017614013,
+    "fit_info": [
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.0012577282031998038
+     },
+     {
+      "best_epoch": 9,
+      "epochs_run": 19,
+      "best_val_mse": 0.0014650312950834632
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0012680391082540154
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.09012755102040818,
+     0.018967817896389322,
+     0.006794378128609932
+    ],
+    "mean_ic": 0.038629915681802476,
+    "fit_info": [
+     {
+      "best_epoch": 72,
+      "epochs_run": 82,
+      "best_val_mse": 0.001256397576071322
+     },
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.0014747503446415067
+     },
+     {
+      "best_epoch": 21,
+      "epochs_run": 31,
+      "best_val_mse": 0.0012707384303212166
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.09626177394034538,
+     0.04046310832025118,
+     -0.0061301501732768686
+    ],
+    "mean_ic": 0.0435315773624399,
+    "fit_info": [
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.001257438212633133
+     },
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.0014668990625068545
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0012683854438364506
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2002-12-06",
+  "test_end": "2003-11-28",
+  "train_end": "2002-11-22",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 23
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.021925039246467812,
+     -0.00047095761381475324,
+     0.00792837889872931
+    ],
+    "mean_ic": 0.00979415351046079,
+    "fit_info": [
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.001470171264372766
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.0012791916960850358
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0009187831310555339
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0661028257456829,
+     -0.003153453689167964,
+     0.035279168271082025
+    ],
+    "mean_ic": 0.03274284677586565,
+    "fit_info": [
+     {
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "best_val_mse": 0.0014630210353061557
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012780657270923257
+     },
+     {
+      "best_epoch": 48,
+      "epochs_run": 58,
+      "best_val_mse": 0.0009137733140960336
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.028683281004709568,
+     -0.005545525902668761,
+     0.027603003465537155
+    ],
+    "mean_ic": 0.016913586189192652,
+    "fit_info": [
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0014716427540406585
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0012801889097318053
+     },
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.0009168086689896882
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.059735086342229196,
+     -0.008088697017268451,
+     0.04876203311513286
+    ],
+    "mean_ic": 0.03346947414669787,
+    "fit_info": [
+     {
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "best_val_mse": 0.0014639613218605518
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012791211484000087
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0009131301194429398
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2003-12-05",
+  "test_end": "2004-11-26",
+  "train_end": "2003-11-21",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 23
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.008016091051805342,
+     0.007343014128728417,
+     0.021913746630727773
+    ],
+    "mean_ic": 0.007080223235883616,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0012799580581486225
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0009299450903199613
+     },
+     {
+      "best_epoch": 59,
+      "epochs_run": 69,
+      "best_val_mse": 0.0005081518902443349
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.001467817896389326,
+     0.04006475667189953,
+     0.03646515209857528
+    ],
+    "mean_ic": 0.025020696958028495,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012788358144462109
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0009247160051018
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005069292383268476
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.016094976452119308,
+     0.021208791208791208,
+     0.013034270311898348
+    ],
+    "mean_ic": 0.006049361689523416,
+    "fit_info": [
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0012814942747354507
+     },
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0009270382579416037
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.0005086229648441076
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.0017405808477237007,
+     0.05296899529042386,
+     0.036060839430111666
+    ],
+    "mean_ic": 0.029096417957603943,
+    "fit_info": [
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012799942633137107
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0009234781609848142
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0005072335479781032
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2004-12-03",
+  "test_end": "2005-11-25",
+  "train_end": "2004-11-19",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 23
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.008806907378335954,
+     0.008614599686028264,
+     -0.006135926068540625
+    ],
+    "mean_ic": 0.0037618603319411977,
+    "fit_info": [
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.0009291948517784476
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0005140017019584775
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00038037492777220905
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.04179356357927787,
+     0.022386185243328114,
+     -0.02271082017712746
+    ],
+    "mean_ic": 0.013822976215159507,
+    "fit_info": [
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.0009237935882993042
+     },
+     {
+      "best_epoch": 27,
+      "epochs_run": 37,
+      "best_val_mse": 0.0005115749081596732
+     },
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.0003799702099058777
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.02394230769230771,
+     0.005453296703296708,
+     -0.010379283788987304
+    ],
+    "mean_ic": 0.006338773535539038,
+    "fit_info": [
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0009269509464502335
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0005135554238222539
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.00038033101009204984
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.05552394034536891,
+     0.013320251177394037,
+     -0.01400077011936851
+    ],
+    "mean_ic": 0.018281140467798145,
+    "fit_info": [
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.0009232452721334994
+     },
+     {
+      "best_epoch": 21,
+      "epochs_run": 31,
+      "best_val_mse": 0.0005130507634021342
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.00037903839256614447
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2005-12-02",
+  "test_end": "2006-11-24",
+  "train_end": "2005-11-18",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 38
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.003681318681318687,
+     -0.02252943485086343,
+     0.08698305737389296
+    ],
+    "mean_ic": 0.022711647068116073,
+    "fit_info": [
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0005141212022863328
+     },
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.0003857318079099059
+     },
+     {
+      "best_epoch": 56,
+      "epochs_run": 66,
+      "best_val_mse": 0.00027613164274953306
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.007305729984301414,
+     -0.011104788069073782,
+     0.07737196765498655
+    ],
+    "mean_ic": 0.019653816533870452,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0005134216626174748
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0003864018071908504
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.0002767300175037235
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.000592621664050233,
+     -0.013950156985871267,
+     0.08006546014632271
+    ],
+    "mean_ic": 0.021840893832133737,
+    "fit_info": [
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0005144393071532249
+     },
+     {
+      "best_epoch": 50,
+      "epochs_run": 60,
+      "best_val_mse": 0.0003848857886623591
+     },
+     {
+      "best_epoch": 59,
+      "epochs_run": 69,
+      "best_val_mse": 0.0002764896198641509
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.0009733124018838251,
+     0.006944662480376758,
+     0.07635541008856372
+    ],
+    "mean_ic": 0.027442253389018886,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0005141983274370432
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0003857969131786376
+     },
+     {
+      "best_epoch": 48,
+      "epochs_run": 58,
+      "best_val_mse": 0.00027659456827677786
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2006-12-01",
+  "test_end": "2007-11-23",
+  "train_end": "2006-11-17",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 46
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.02391091051805338,
+     0.08451334379905809,
+     0.02208317289179823
+    ],
+    "mean_ic": 0.027561868724267646,
+    "fit_info": [
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.0003888006031047553
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00028043397469446063
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.00037404856993816793
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.031389324960753535,
+     0.06768249607535322,
+     -0.011261070465922224
+    ],
+    "mean_ic": 0.008344033549559154,
+    "fit_info": [
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.00039186186040751636
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00028126646066084504
+     },
+     {
+      "best_epoch": 15,
+      "epochs_run": 25,
+      "best_val_mse": 0.00037520183832384646
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.024638932496075364,
+     0.08165816326530612,
+     0.023711975356180203
+    ],
+    "mean_ic": 0.026910402041803654,
+    "fit_info": [
+     {
+      "best_epoch": 51,
+      "epochs_run": 61,
+      "best_val_mse": 0.000388510205084458
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00028052987181581557
+     },
+     {
+      "best_epoch": 43,
+      "epochs_run": 53,
+      "best_val_mse": 0.0003734229248948395
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.029888147566718988,
+     0.061287284144427,
+     0.03193877551020408
+    ],
+    "mean_ic": 0.021112637362637365,
+    "fit_info": [
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.000392376008676365
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.0002816955966409296
+     },
+     {
+      "best_epoch": 38,
+      "epochs_run": 48,
+      "best_val_mse": 0.0003740832326002419
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2007-11-30",
+  "test_end": "2008-11-21",
+  "train_end": "2007-11-16",
+  "best_params": {
+   "L": 4,
+   "hidden": 16
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 16,
+   "n_epochs": 54
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07964481946624805,
+     0.03699960753532182,
+     0.03301501732768579
+    ],
+    "mean_ic": 0.04988648144308522,
+    "fit_info": [
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.0002803941606543958
+     },
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.0003782165877055377
+     },
+     {
+      "best_epoch": 66,
+      "epochs_run": 76,
+      "best_val_mse": 0.0002985467726830393
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0699293563579278,
+     0.008767660910518062,
+     0.03329803619561033
+    ],
+    "mean_ic": 0.03733168448801873,
+    "fit_info": [
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0002818583743646741
+     },
+     {
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "best_val_mse": 0.0003783941501751542
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0002981213910970837
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07265109890109891,
+     0.030241365777080052,
+     0.018247978436657684
+    ],
+    "mean_ic": 0.04038014770494555,
+    "fit_info": [
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.00028001354075968266
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.00037795607931911945
+     },
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0002984390885103494
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.06225863422291993,
+     0.035135400313971735,
+     0.027641509433962277
+    ],
+    "mean_ic": 0.041678514656951306,
+    "fit_info": [
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.0002816010091919452
+     },
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.00037699303356930614
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00029849717975594103
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2008-11-28",
+  "test_end": "2009-11-20",
+  "train_end": "2008-11-14",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 24
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.030937990580847726,
+     0.0036793563579277907,
+     -0.00289179822872545
+    ],
+    "mean_ic": 0.010575182903350022,
+    "fit_info": [
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.0003773726930376142
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.00029913251637481153
+     },
+     {
+      "best_epoch": 13,
+      "epochs_run": 23,
+      "best_val_mse": 0.001263307174667716
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.010433673469387752,
+     0.02861852433281006,
+     0.020346553715825947
+    ],
+    "mean_ic": 0.019799583839341255,
+    "fit_info": [
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0003788879548665136
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.00029828306287527084
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.001259994343854487
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.026308869701726835,
+     0.00228414442700157,
+     -0.02733731228340393
+    ],
+    "mean_ic": 0.000418567281774825,
+    "fit_info": [
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.00037702982081100345
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.0002992053050547838
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.001269740634597838
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.018151491365777084,
+     0.021693485086342237,
+     0.01216211012706971
+    ],
+    "mean_ic": 0.01733569552639634,
+    "fit_info": [
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00037801574217155576
+     },
+     {
+      "best_epoch": 17,
+      "epochs_run": 27,
+      "best_val_mse": 0.0002986721519846469
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.001260235789231956
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2009-11-27",
+  "test_end": "2010-11-19",
+  "train_end": "2009-11-13",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 17
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.004054160125588697,
+     -0.038281004709576155,
+     -0.007787832113977661
+    ],
+    "mean_ic": -0.01670766564971417,
+    "fit_info": [
+     {
+      "best_epoch": 53,
+      "epochs_run": 63,
+      "best_val_mse": 0.0002991494839079678
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0012036722619086504
+     },
+     {
+      "best_epoch": 35,
+      "epochs_run": 45,
+      "best_val_mse": 0.0013885291991755366
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.03008634222919937,
+     0.0035419937205651434,
+     0.05327493261455525
+    ],
+    "mean_ic": 0.028967756188106587,
+    "fit_info": [
+     {
+      "best_epoch": 12,
+      "epochs_run": 22,
+      "best_val_mse": 0.00029858594643883407
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0012011682847514749
+     },
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.001379501074552536
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.010286499215070645,
+     -0.05956632653061225,
+     0.006083943011166739
+    ],
+    "mean_ic": -0.021256294244838717,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00029950481257401407
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.0012073004618287086
+     },
+     {
+      "best_epoch": 49,
+      "epochs_run": 59,
+      "best_val_mse": 0.0013863525819033384
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.030939952904238618,
+     0.0013932496075353235,
+     0.06524451289949944
+    ],
+    "mean_ic": 0.03252590513709113,
+    "fit_info": [
+     {
+      "best_epoch": 12,
+      "epochs_run": 22,
+      "best_val_mse": 0.0002986851322930306
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.001201111008413136
+     },
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.0013773739337921143
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2010-11-26",
+  "test_end": "2011-11-18",
+  "train_end": "2010-11-12",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 22
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.05188971742543172,
+     0.009660518053375188,
+     -0.023742780130920297
+    ],
+    "mean_ic": -0.021990659834325608,
+    "fit_info": [
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.0012121869949623942
+     },
+     {
+      "best_epoch": 65,
+      "epochs_run": 75,
+      "best_val_mse": 0.0014068300370126963
+     },
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.00037849749787710607
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.012327315541601248,
+     0.02948587127158555,
+     -0.003207547169811329
+    ],
+    "mean_ic": 0.004650336186724324,
+    "fit_info": [
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.001202212180942297
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.001402256079018116
+     },
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.00037816225085407495
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.05523351648351649,
+     0.012040816326530611,
+     -0.025616095494801698
+    ],
+    "mean_ic": -0.022936265217262525,
+    "fit_info": [
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.0012165526859462261
+     },
+     {
+      "best_epoch": 37,
+      "epochs_run": 47,
+      "best_val_mse": 0.0014088943134993315
+     },
+     {
+      "best_epoch": 31,
+      "epochs_run": 41,
+      "best_val_mse": 0.0003784765431191772
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.0051609105180533705,
+     0.028924646781789645,
+     -0.0038563727377743653
+    ],
+    "mean_ic": 0.006635787841987303,
+    "fit_info": [
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.001202567364089191
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0014013712061569095
+     },
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.0003786026791203767
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2011-11-25",
+  "test_end": "2012-11-16",
+  "train_end": "2011-11-11",
+  "best_params": {
+   "L": 12,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 12,
+   "hidden": 32,
+   "n_epochs": 26
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.0079886185243328,
+     -0.013020015698587137,
+     0.04104543704274164
+    ],
+    "mean_ic": 0.012004679956162436,
+    "fit_info": [
+     {
+      "best_epoch": 58,
+      "epochs_run": 68,
+      "best_val_mse": 0.0014112923527136445
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00038024349487386644
+     },
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.0004802355542778969
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0230298273155416,
+     -0.025908555729984316,
+     0.048958413554100896
+    ],
+    "mean_ic": 0.015359895046552727,
+    "fit_info": [
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.0014046052237972617
+     },
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.0003806817112490535
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.00047756839194335043
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.005131475667189957,
+     -0.010331632653061239,
+     0.03706006931074316
+    ],
+    "mean_ic": 0.010619970774957292,
+    "fit_info": [
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.0014155888929963112
+     },
+     {
+      "best_epoch": 27,
+      "epochs_run": 37,
+      "best_val_mse": 0.0003805019077844918
+     },
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.00047993173939175904
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.03143445839874413,
+     0.003049450549450541,
+     0.02641124374278011
+    ],
+    "mean_ic": 0.02029838423032493,
+    "fit_info": [
+     {
+      "best_epoch": 33,
+      "epochs_run": 43,
+      "best_val_mse": 0.0014045098796486855
+     },
+     {
+      "best_epoch": 22,
+      "epochs_run": 32,
+      "best_val_mse": 0.0003805876476690173
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.000479709793580696
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2012-11-23",
+  "test_end": "2013-11-15",
+  "train_end": "2012-11-09",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 20
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.019407378335949767,
+     0.002227237048665626,
+     -0.03794955718136313
+    ],
+    "mean_ic": -0.018376566156215756,
+    "fit_info": [
+     {
+      "best_epoch": 39,
+      "epochs_run": 49,
+      "best_val_mse": 0.00038094763294793665
+     },
+     {
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "best_val_mse": 0.00048261898336932063
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00032521970570087433
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.016485478806907386,
+     0.03743720565149136,
+     -0.003326915671929153
+    ],
+    "mean_ic": 0.005874937057551607,
+    "fit_info": [
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0003808948094956577
+     },
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.0004794086271431297
+     },
+     {
+      "best_epoch": 26,
+      "epochs_run": 36,
+      "best_val_mse": 0.00032396288588643074
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.02176216640502355,
+     0.02877158555729983,
+     -0.03437620331151328
+    ],
+    "mean_ic": -0.009122261386412334,
+    "fit_info": [
+     {
+      "best_epoch": 44,
+      "epochs_run": 54,
+      "best_val_mse": 0.0003807295288424939
+     },
+     {
+      "best_epoch": 67,
+      "epochs_run": 77,
+      "best_val_mse": 0.00047831988194957376
+     },
+     {
+      "best_epoch": 45,
+      "epochs_run": 55,
+      "best_val_mse": 0.00032542471308261156
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     -0.027135007849293583,
+     0.028865777080062813,
+     -0.01896418944936465
+    ],
+    "mean_ic": -0.005744473406198473,
+    "fit_info": [
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.0003810850903391838
+     },
+     {
+      "best_epoch": 14,
+      "epochs_run": 24,
+      "best_val_mse": 0.00048028130549937487
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.00032417321926914155
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2013-11-22",
+  "test_end": "2014-11-14",
+  "train_end": "2013-11-08",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 24
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.056569858712715866,
+     -0.027676609105180543,
+     0.03880824027724296
+    ],
+    "mean_ic": 0.022567163294926095,
+    "fit_info": [
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.00047902596998028457
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0003285931015852839
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.00029871409060433507
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.09827904238618526,
+     0.006850470957613797,
+     0.09133808240277241
+    ],
+    "mean_ic": 0.06548919858219049,
+    "fit_info": [
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0004774086410179734
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00032652594381943345
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.00029550030012615025
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.057892464678178976,
+     -0.023218210361067502,
+     0.06295148247978437
+    ],
+    "mean_ic": 0.032541912265631946,
+    "fit_info": [
+     {
+      "best_epoch": 72,
+      "epochs_run": 82,
+      "best_val_mse": 0.00047737627755850554
+     },
+     {
+      "best_epoch": 46,
+      "epochs_run": 56,
+      "best_val_mse": 0.00032855753670446575
+     },
+     {
+      "best_epoch": 64,
+      "epochs_run": 74,
+      "best_val_mse": 0.00029729411471635103
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.10132260596546312,
+     -0.0013265306122449115,
+     0.08088948787061995
+    ],
+    "mean_ic": 0.06029518774127938,
+    "fit_info": [
+     {
+      "best_epoch": 20,
+      "epochs_run": 30,
+      "best_val_mse": 0.0004781338502652943
+     },
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.00032685394398868084
+     },
+     {
+      "best_epoch": 23,
+      "epochs_run": 33,
+      "best_val_mse": 0.0002955208474304527
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2014-11-21",
+  "test_end": "2015-11-13",
+  "train_end": "2014-11-07",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 26
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.023826530612244892,
+     0.05196232339089483,
+     -0.003792837889872931
+    ],
+    "mean_ic": 0.008114318296259,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.0003287862928118557
+     },
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.00029699315200559795
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.00025561012444086373
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.0002982731554160028,
+     0.08497841444270014,
+     0.009328070850981907
+    ],
+    "mean_ic": 0.031534919483032685,
+    "fit_info": [
+     {
+      "best_epoch": 28,
+      "epochs_run": 38,
+      "best_val_mse": 0.0003265741397626698
+     },
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00029510303284041584
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0002541493740864098
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     -0.019271978021978022,
+     0.04917778649921509,
+     -0.012535618020793218
+    ],
+    "mean_ic": 0.005790063485481283,
+    "fit_info": [
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00032885809196159244
+     },
+     {
+      "best_epoch": 29,
+      "epochs_run": 39,
+      "best_val_mse": 0.00029760724282823503
+     },
+     {
+      "best_epoch": 40,
+      "epochs_run": 50,
+      "best_val_mse": 0.00025467880186624825
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.00101648351648351,
+     0.08165816326530612,
+     0.011640354254909514
+    ],
+    "mean_ic": 0.03143833367889971,
+    "fit_info": [
+     {
+      "best_epoch": 25,
+      "epochs_run": 35,
+      "best_val_mse": 0.00032730898237787187
+     },
+     {
+      "best_epoch": 38,
+      "epochs_run": 48,
+      "best_val_mse": 0.00029523548437282443
+     },
+     {
+      "best_epoch": 24,
+      "epochs_run": 34,
+      "best_val_mse": 0.0002543794398661703
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2015-11-20",
+  "test_end": "2016-11-11",
+  "train_end": "2015-11-06",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 24
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.06740188383045526,
+     0.008714678178963892,
+     0.04657296881016558
+    ],
+    "mean_ic": 0.04089651027319491,
+    "fit_info": [
+     {
+      "best_epoch": 69,
+      "epochs_run": 79,
+      "best_val_mse": 0.0002954650262836367
+     },
+     {
+      "best_epoch": 61,
+      "epochs_run": 71,
+      "best_val_mse": 0.00025345306494273245
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00048147892812266946
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.09439560439560439,
+     0.009326971235783814,
+     0.06687139006546015
+    ],
+    "mean_ic": 0.05686465523228279,
+    "fit_info": [
+     {
+      "best_epoch": 38,
+      "epochs_run": 48,
+      "best_val_mse": 0.00029475282644852996
+     },
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.0002537473919801414
+     },
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.00047836173325777054
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.07328492935635791,
+     0.005812401883830458,
+     0.03590296495956873
+    ],
+    "mean_ic": 0.0383334320665857,
+    "fit_info": [
+     {
+      "best_epoch": 60,
+      "epochs_run": 70,
+      "best_val_mse": 0.00029587821336463094
+     },
+     {
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "best_val_mse": 0.0002544035669416189
+     },
+     {
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "best_val_mse": 0.00048305225209333
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.08266875981161695,
+     0.01588500784929357,
+     0.055271467077396996
+    ],
+    "mean_ic": 0.0512750782461025,
+    "fit_info": [
+     {
+      "best_epoch": 19,
+      "epochs_run": 29,
+      "best_val_mse": 0.0002954267547465861
+     },
+     {
+      "best_epoch": 36,
+      "epochs_run": 46,
+      "best_val_mse": 0.0002533907536417246
+     },
+     {
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "best_val_mse": 0.0004791516694240272
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "test_start": "2016-11-18",
+  "test_end": "2016-12-30",
+  "train_end": "2016-11-04",
+  "best_params": {
+   "L": 4,
+   "hidden": 32
+  },
+  "refit_params": {
+   "L": 4,
+   "hidden": 32,
+   "n_epochs": 18
+  },
+  "trials": [
+   {
+    "params": {
+     "L": 4,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.020143249607535312,
+     0.0576923076923077,
+     -0.021330381209087416
+    ],
+    "mean_ic": 0.01883505869691853,
+    "fit_info": [
+     {
+      "best_epoch": 67,
+      "epochs_run": 77,
+      "best_val_mse": 0.0002530998317524791
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.00048558079288341105
+     },
+     {
+      "best_epoch": 68,
+      "epochs_run": 78,
+      "best_val_mse": 0.0006562244961969554
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 4,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.012872841444270023,
+     0.06896781789638931,
+     0.024260685406237954
+    ],
+    "mean_ic": 0.03536711491563243,
+    "fit_info": [
+     {
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "best_val_mse": 0.0002536128449719399
+     },
+     {
+      "best_epoch": 13,
+      "epochs_run": 23,
+      "best_val_mse": 0.0004826400545425713
+     },
+     {
+      "best_epoch": 10,
+      "epochs_run": 20,
+      "best_val_mse": 0.0006545212236233056
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 16
+    },
+    "inner_ic": [
+     0.0181848508634223,
+     0.044752747252747256,
+     -0.02632845591066614
+    ],
+    "mean_ic": 0.012203047401834472,
+    "fit_info": [
+     {
+      "best_epoch": 77,
+      "epochs_run": 87,
+      "best_val_mse": 0.0002531884238123894
+     },
+     {
+      "best_epoch": 83,
+      "epochs_run": 93,
+      "best_val_mse": 0.00048306421376764774
+     },
+     {
+      "best_epoch": 47,
+      "epochs_run": 57,
+      "best_val_mse": 0.0006575995939783752
+     }
+    ]
+   },
+   {
+    "params": {
+     "L": 12,
+     "hidden": 32
+    },
+    "inner_ic": [
+     0.011448194662480371,
+     0.06483320251177395,
+     0.008756257219869073
+    ],
+    "mean_ic": 0.02834588479804113,
+    "fit_info": [
+     {
+      "best_epoch": 38,
+      "epochs_run": 48,
+      "best_val_mse": 0.000253513571806252
+     },
+     {
+      "best_epoch": 41,
+      "epochs_run": 51,
+      "best_val_mse": 0.0004819566966034472
+     },
+     {
+      "best_epoch": 12,
+      "epochs_run": 22,
+      "best_val_mse": 0.0006545468349941075
+     }
+    ]
+   }
+  ]
+ }
+]

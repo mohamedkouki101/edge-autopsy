@@ -17,18 +17,38 @@ import pandas as pd
 from edge_autopsy.metrics import sharpe
 
 
-def _dev_rows(log_path: Path, phase: str) -> list[dict]:
+def _dev_rows(log_path: Path, phase: str, ablations: bool = False) -> list[dict]:
+    """Rows of `phase`, one per config_hash (latest re-run kept, first position). Ablation
+    rows (`ablation` set, PREREG §9) are not trials and are left out unless asked for."""
     rows: dict[str, dict] = {}
     for line in Path(log_path).read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        if r.get("phase") == phase:
+        if r.get("phase") == phase and (ablations or r.get("ablation") is None):
             rows[r["config_hash"]] = r  # identical re-run: keep the latest, first position
     return list(rows.values())
 
 
+def _base_label(r: dict) -> str:
+    scheme = r["split"].get("scheme", "")
+    return r["model"] if scheme.startswith("none") else f"{r['model']} ({scheme})"
+
+
+def _labels(rows: list[dict]) -> list[str]:
+    """model (scheme); the seed is added where one (model, scheme) has several seeds."""
+    names = [_base_label(r) for r in rows]
+    seeds: dict[str, set] = {}
+    for n, r in zip(names, rows, strict=True):
+        seeds.setdefault(n, set()).add(r.get("seed"))
+    return [
+        n if len(seeds[n]) == 1 else f"{n[:-1]}, seed {r.get('seed')})"
+        for n, r in zip(names, rows, strict=True)
+    ]
+
+
 def cost_grid_table(log_path, root, rf: pd.Series, grid_bps, phase: str = "dev") -> pd.DataFrame:
     out = []
-    for r in _dev_rows(log_path, phase):
+    rows = _dev_rows(log_path, phase)
+    for r, label in zip(rows, _labels(rows), strict=True):
         d = pd.read_parquet(Path(root) / r["results_path"] / "daily.parquet")
         lo, hi = r["split"]["eval"]
         d = d.loc[lo:hi]
@@ -46,10 +66,9 @@ def cost_grid_table(log_path, root, rf: pd.Series, grid_bps, phase: str = "dev")
             net_sharpe(r["cost_bps"]), logged, rel_tol=1e-9, abs_tol=1e-12
         ):
             raise ValueError(f"run {r['run_id']}: logged sharpe_net does not match its daily file")
-        scheme = r["split"].get("scheme", "")
         m = r["metrics"]
         row = {
-            "label": r["model"] if scheme.startswith("none") else f"{r['model']} ({scheme})",
+            "label": label,
             "run_id": r["run_id"],
             "ic_mean": m.get("ic_mean"),
             "ic_t_nw": m.get("ic_t_nw"),
