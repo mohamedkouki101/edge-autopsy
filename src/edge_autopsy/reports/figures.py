@@ -65,3 +65,61 @@ def leak_bars(table: pd.DataFrame, path: Path | str) -> plt.Figure:
     fig.tight_layout()
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     return fig
+
+
+# Categorical slots 1-5 of the reference palette (dataviz references/palette.md, light mode),
+# in fixed order: series k always gets slot k. Validated set as shipped; not re-run here
+# (no node on this machine).
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+REGIME_PANELS = (
+    ("vol", "Market volatility (tercile)"),
+    ("market", "Market trend (trailing 12 months)"),
+    ("nber", "NBER business cycle (ex-post)"),
+    ("decade", "Decade"),
+)
+
+
+def regime_dots(table: pd.DataFrame, path: Path | str) -> plt.Figure:
+    """F6: net Sharpe by regime, a dot (estimate) and whisker (95 % CI) per strategy.
+
+    Small multiples with one shared x scale; a hairline at 0; one legend for the strategies
+    (identity is also given by the fixed vertical order inside each regime)."""
+    strategies = list(dict.fromkeys(table["strategy"]))
+    t = table[table["kind"].isin([k for k, _ in REGIME_PANELS])]
+    lo, hi = float(t["ci_lo"].min()), float(t["ci_hi"].max())
+    pad = 0.05 * (hi - lo)
+    regs = {k: list(dict.fromkeys(t.loc[t["kind"] == k, "regime"])) for k, _ in REGIME_PANELS}
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.2), facecolor=SURFACE)
+    step = 0.7 / max(1, len(strategies))
+    handles = []
+    for ax, (kind, title) in zip(axes.ravel(), REGIME_PANELS, strict=True):
+        ax.set_facecolor(SURFACE)
+        ax.axvline(0, color=MUTED, linewidth=0.8, zorder=1)
+        names = regs[kind]
+        for i, s in enumerate(strategies):
+            sub = t[(t["kind"] == kind) & (t["strategy"] == s)].set_index("regime")
+            sub = sub.reindex([r for r in names if r in sub.index])
+            ys = [names.index(r) + (i - (len(strategies) - 1) / 2) * step for r in sub.index]
+            for y, (a, b) in zip(ys, zip(sub["ci_lo"], sub["ci_hi"], strict=True), strict=True):
+                ax.plot([a, b], [y, y], color=SERIES[i], linewidth=1.5, alpha=0.55, zorder=2)
+            h = ax.scatter(sub["sharpe"], ys, s=36, color=SERIES[i], zorder=3,
+                           edgecolors=SURFACE, linewidths=1.0, label=s)  # fmt: skip
+            if kind == REGIME_PANELS[0][0]:
+                handles.append(h)
+        ax.set_yticks(range(len(names)), names)
+        ax.invert_yaxis()
+        ax.set_xlim(lo - pad, hi + pad)
+        ax.set_title(title, loc="left", color=INK, fontsize=11)
+        ax.tick_params(colors=MUTED, labelcolor=INK, length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.spines["bottom"].set_visible(True)
+        ax.spines["bottom"].set_color(HAIRLINE)
+        ax.set_xlabel("Net Sharpe (annualised, 10 bps), 95 % CI", color=MUTED, fontsize=9)
+    fig.legend(handles, strategies, loc="upper center", ncol=len(strategies), frameon=False,
+               bbox_to_anchor=(0.5, 0.955), fontsize=9, labelcolor=INK)  # fmt: skip
+    fig.suptitle("Net Sharpe by market regime, dev 1980–2016 (descriptive; regime known "
+                 "at the previous close)", x=0.01, ha="left", color=INK, fontsize=12)  # fmt: skip
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(path, dpi=150, facecolor=SURFACE)
+    return fig

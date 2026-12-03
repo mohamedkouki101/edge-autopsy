@@ -200,3 +200,57 @@ Dated record of every "why X not Y". The canonical, running log lives in `CLAUDE
   its own log. Rows were merged into experiments.jsonl in job order after matching each to its
   planned config hash. The GPU was not used: the CPU torch build is pinned (determinism, N28),
   and switching devices mid-study would have made the seeds non-reproducible across schemes.
+
+## P8 — ablations (in progress; written 2026-12-03)
+
+- **A8 (raw label instead of the per-date demeaned target) is reported as degenerate, with no
+  number** (Kouki, 2026-12-03). It changes one thing only: the fitted target is the raw
+  holding-period return, not the return minus that week's cross-industry average. Timing,
+  folds, purge, features and tuning are unchanged. On dev, 55.3 % of the raw label's variance
+  is the week's common move (135,980 labels). XGBoost spends its splits on that: the
+  early-stopped trees split mostly on the three date-level market features (median 84 % of
+  splits) and stop after 0–1 trees in one inner year. In 21 of 36 inner fits every industry
+  gets the same score on every date, so the rank IC is undefined. The pre-registered tuner
+  voids a config with any undefined inner year (NaN never wins), and in fold 1 (test 1980) all
+  12 configs are void, so the run stops. Changing the tuner to give it a number was rejected:
+  on weeks with identical scores the top quintile would be picked by the name tie-break, and
+  the Sharpe would mean nothing. Answer to A8: without demeaning, XGBoost learns market
+  timing, not a ranking; the demeaned target is necessary. Evidence (every inner fit of the
+  failing fold): `results/ablations/A8_degenerate_tuning.jsonl`.
+- **Ablation and sensitivity results** (dev OOS 1980–2016, net 10 bps, paired-bootstrap
+  difference vs XGB primary 0.445, 95 % CI; T4 / T5). **They never change the frozen config**
+  (PREREG §9). A1 rolling −0.025 [−0.145, 0.095]. A2 quarterly refit +0.007 [−0.067, 0.082].
+  A3 no momentum features −0.034 [−0.156, 0.089]: the IC falls from 0.0286 to 0.0186, but the
+  Sharpe barely moves. A4 no market features +0.083 [−0.007, 0.173]. A5 inverse-vol +0.025
+  [−0.014, 0.065]. A6 buy/hold band +0.073 [0.035, 0.111]: turnover 19.1 → 14.2, break-even
+  6.5 → 10.0 bps. A7 long-short −0.538 [−0.969, −0.117] (net −0.093). A10 tercile +0.059
+  [0.001, 0.118]. Lag 2: +0.073 [−0.022, 0.165]. Wednesday: +0.108 [0.004, 0.212]. For B3
+  momentum, the lag / day changes stay within ±0.015, all CIs spanning 0. Three of the 13
+  CIs exclude 0; none is adjusted for multiple comparisons.
+- **The pre-registered timing is the least favourable one tried, not a lucky one.** Both
+  models score their lowest IC at lag 1 / Friday, which holds Monday close to Monday close:
+  momentum 0.0361 vs 0.0391 / 0.0391 / 0.0390 at lag 0 / lag 2 / Wednesday; XGB 0.0286 vs
+  0.0339 / 0.0345 / 0.0432. This is not a code-version artefact: the P5 momentum row was
+  re-run on the P8 code (scratch log, not a trial) and reproduced every metric to the last
+  digit. XGB rows that change only the portfolio (A5, A6, A7, A10) reproduce its 0.0286.
+- **Break-even cost vs B0 (PREREG §6), dev:** XGB primary 6.5 bps, below the 10 bps H5 bar,
+  so H5 already fails on dev. Ridge 11.6, LSTM seed average 13.3, B3 momentum 20.0.
+
+## R5 — freeze (2026-12-03)
+
+- `configs/final.yaml` is **generated** by `tasks.py freeze` and checked by
+  `edge_autopsy.freeze.verify_final`, which rebuilds it from current inputs and refuses any
+  difference. P9 must call it before unsealing. It pins:
+  - the 19 hold-out runs: every non-ablation dev row (B0–B4, ridge and XGB × expanding /
+    rolling, LSTM × 2 schemes × 5 seeds), each with its dev config_hash. Today's `base.yaml`
+    reproduces all 19 hashes;
+  - primary = XGB expanding; benchmark B0; H2 hurdle B3;
+  - the pre-registration sha256 and the data manifest hash.
+- **Trial count: N_fits = 29,803 (headline, P8-1), N_configs = 269**, from 43 distinct dev rows,
+  24 of them ablation / sensitivity rows (P8-3). A8 is not in N: it has no row, because the
+  tuner stopped in fold 1. Counting its 12 configs × 3 inner fits would add 1 row + 36 fits,
+  giving N_fits = 29,840. N enters the DSR through √(2 ln N), which would rise by 0.006 %.
+  **Kouki, 2026-12-03: "leave it".** N counts logged trials only. A8's attempt is documented
+  here and in `results/ablations/A8_degenerate_tuning.jsonl`, not counted.
+- **Frozen at commit ___ with N = 29,803** (commit hash to be filled in by Kouki; Claude makes
+  no commits).
