@@ -252,5 +252,5 @@ Dated record of every "why X not Y". The canonical, running log lives in `CLAUDE
   giving N_fits = 29,840. N enters the DSR through √(2 ln N), which would rise by 0.006 %.
   **Kouki, 2026-12-03: "leave it".** N counts logged trials only. A8's attempt is documented
   here and in `results/ablations/A8_degenerate_tuning.jsonl`, not counted.
-- **Frozen at commit ___ with N = 29,803** (commit hash to be filled in by Kouki; Claude makes
-  no commits).
+- **Frozen at commit `4caa2b77d71724e927324294412c81081446c207` with N = 29,803** (commit by Kouki;
+  hash given 2026-12-03; Claude makes no commits).
