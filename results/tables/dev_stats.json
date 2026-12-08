@@ -6,6 +6,7 @@
  "T": 9333,
  "n_rows": 19,
  "n_groups": 11,
+ "n_ablation_rows": 24,
  "pbo_spa_series": [
   "equal_weight_bh",
   "vw_market",
@@ -19,8 +20,8 @@
   "lstm (expanding, 5-seed average)",
   "lstm (rolling, 5-seed average)"
  ],
- "N_configs": 93,
- "N_fits": 8455,
+ "N_configs": 269,
+ "N_fits": 29803,
  "var_sr_daily": 4.283260245532648e-05,
  "pbo": 0.14696969696969697,
  "pbo_paper": 0.1749028749028749,

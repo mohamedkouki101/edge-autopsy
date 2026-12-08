@@ -254,3 +254,31 @@ Dated record of every "why X not Y". The canonical, running log lives in `CLAUDE
   here and in `results/ablations/A8_degenerate_tuning.jsonl`, not counted.
 - **Frozen at commit `4caa2b77d71724e927324294412c81081446c207` with N = 29,803** (commit by Kouki;
   hash given 2026-12-03; Claude makes no commits).
+
+## P9 — hold-out runner (built 2026-12-03; hold-out still sealed)
+
+- **One run, by construction.** `tasks.py unseal` runs only the 19 runs pinned in
+  `configs/final.yaml`. Before the guard opens, it checks that the freeze verifies and that
+  today's code plans every pinned config_hash: B0–B4 via `baselines_dev.baseline_params`, the
+  learned models via `planned_hash`. Each job is claimed atomically
+  (`holdout_workers/<job>.claim`, `open(..., "x")`), so no relaunch or parallel worker can
+  start it twice. A claim with no logged row stops the run and leaves the decision to Kouki
+  (P8-6).
+- **B0–B4 are logged together or not at all**, so a crash mid-batch leaves nothing to
+  hand-edit.
+- **The merge refuses mixed provenance.** All 19 rows must share one `code_hash`, carry the
+  pinned `data_manifest_hash`, and share one eval window. A rerun on patched code therefore
+  shows up as a disclosed second row (P8-6), never as a silent mix.
+- **First hold-out row wins** (`tables._dev_rows`, phase `holdout`). A later row for the same
+  config never replaces the headline. Dev keeps "latest identical re-run".
+- **Sealed pre-flight** (`tasks.py unseal-check`) re-runs B0–B4 on dev under today's code and
+  requires their logged metrics exactly (rel 1e-12). Run on 2026-12-03: 19 pinned runs, 15 jobs,
+  5/5 baselines reproduced, log unchanged.
+- **Hold-out DSR:** N = dev N_fits (29,803), V[SR] from the dev trials. The hold-out rows are
+  the frozen choice, not a new trial population (PREREG §8 "N = all logged trials").
+- **Waterfall lag-0 bar** re-executes the frozen run's saved hold-out scores with a same-day
+  fill (an infeasible reference). Guard: the lag-1 replay must reproduce the logged daily
+  file to 1e-12.
+- **Verdict wording:** "positive" = H1, H3 and H5 all pass. "negative" = the H3 CI vs B0 lies
+  wholly below 0. Otherwise "null". The sentence names every failed clause and only those
+  (PREREG §10).

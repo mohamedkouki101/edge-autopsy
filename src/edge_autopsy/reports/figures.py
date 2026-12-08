@@ -123,3 +123,55 @@ def regime_dots(table: pd.DataFrame, path: Path | str) -> plt.Figure:
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     return fig
+
+
+def waterfall_bars(table: pd.DataFrame, path: Path | str, title: str) -> plt.Figure:
+    """F1 (PREREG §10 headline): left, the Sharpe after each step for the frozen primary, the
+    infeasible lag-0 reference in gray, B0's net Sharpe as a dashed reference line; right, the
+    Deflated Sharpe probability on [0, 1] with the pre-registered 0.95 bar."""
+    steps = table[(table["unit"] == "sharpe") & ~table["step"].str.startswith("B0")]
+    b0 = float(table.loc[table["step"].str.startswith("B0"), "value"].iloc[0])
+    dsr = table[table["unit"] == "probability"].iloc[0]
+    fig, (ax, ax2) = plt.subplots(
+        1, 2, figsize=(10, 3.4), facecolor=SURFACE, gridspec_kw={"width_ratios": [3, 1.2]}
+    )
+    vals = steps["value"].astype(float).tolist()
+    colors = [NEUTRAL if "lag 0" in s else ACCENT for s in steps["step"]]
+    n = len(vals)
+    for a in (ax, ax2):
+        a.set_facecolor(SURFACE)
+        a.tick_params(colors=MUTED, labelcolor=INK, length=0)
+        for s in a.spines.values():
+            s.set_visible(False)
+        a.spines["bottom"].set_visible(True)
+        a.spines["bottom"].set_color(HAIRLINE)
+    ax.barh(range(n), vals, height=0.5, color=colors)
+    ax.set_yticks(range(n), steps["step"].tolist())
+    ax.invert_yaxis()
+    ax.axvline(0, color=MUTED, linewidth=0.8)
+    ax.axvline(b0, color=INK, linewidth=1.0, linestyle="--")
+    ax.text(b0, n - 0.45, f" B0 net {b0:.2f}", color=INK, fontsize=9, va="bottom")
+    span = max([abs(v) for v in vals] + [abs(b0)]) or 1.0
+    for i, v in enumerate(vals):
+        pad = 0.02 * span
+        ax.text(v + (pad if v >= 0 else -pad), i, f"{v:.2f}", va="center",
+                ha="left" if v >= 0 else "right", color=INK, fontsize=9,
+                bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 0.6})  # fmt: skip
+    lo = min(0.0, *vals)
+    ax.set_xlim(lo - 0.2 * span * (lo < 0), max(0.0, *vals, b0) + 0.2 * span)
+    ax.set_title("Sharpe (annualised) after each step", loc="left", color=INK, fontsize=11)
+    p = float(dsr["value"])
+    ax2.barh([0], [p], height=0.5, color=ACCENT)
+    ax2.axvline(0.95, color=INK, linewidth=1.0, linestyle="--")
+    ax2.text(0.95, 0.3, "0.95 bar ", color=INK, fontsize=9, va="bottom", ha="right")
+    ax2.text(min(p + 0.02, 0.8), 0, f"{p:.2f}", va="center", color=INK, fontsize=9)
+    ax2.set_xlim(0.0, 1.0)
+    ax2.set_ylim(-0.4, 0.6)
+    ax2.set_yticks([])
+    ax2.set_xlabel(dsr["note"], color=MUTED, fontsize=9)
+    ax2.set_title("Deflated Sharpe prob.", loc="left", color=INK, fontsize=11)
+    fig.suptitle(f"Where the edge dies: XGBoost primary, {title}", x=0.01, ha="left",
+                 color=INK, fontsize=12)  # fmt: skip
+    fig.tight_layout()
+    fig.savefig(path, dpi=150, facecolor=SURFACE)
+    return fig

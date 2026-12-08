@@ -1,0 +1,7 @@
+# A6 (PREREG §9): buy/hold band on (enter at rank <= 10, exit at rank > 15).
+inherits: ../base.yaml
+name: A6_band
+ablation: A6
+models: [xgb]
+portfolio:
+  band: [10, 15]

@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from edge_autopsy.metrics import sharpe
-from edge_autopsy.reports.tables import _base_label, _dev_rows
+from edge_autopsy.reports.tables import _base_label, _dev_rows, check_seed_groups
 
 STATS = ("ic_mean", "ic_t_nw", "sharpe_gross", "sharpe_net")
 
@@ -39,6 +39,7 @@ def seed_table(log_path, root, rf: pd.Series, phase: str = "dev") -> pd.DataFram
             continue  # rules have no fit and no seed
         name = _base_label(r) + (f" [{r['ablation']}]" if r.get("ablation") else "")
         groups.setdefault(name, []).append(r)
+    check_seed_groups(groups)
     out = []
     for name, rows in groups.items():
         days = [_daily(root, r, rf) for r in rows]

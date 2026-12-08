@@ -1,0 +1,7 @@
+# A3 (PREREG §9): drop the momentum features (does XGBoost just rediscover B3?).
+# Momentum = the returns over 3-12 months and 12-1 momentum; ret_5 / ret_21 (reversal horizon) stay (P8 ruling).
+inherits: ../base.yaml
+name: A3_no_momentum
+ablation: A3
+models: [xgb]
+drop_features: [ret_63, ret_126, ret_252, mom_12_1]

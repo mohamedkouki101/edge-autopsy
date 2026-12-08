@@ -80,3 +80,26 @@ def test_regime_dots_draws_estimate_and_ci_per_strategy_in_one_panel_per_kind(tm
     xs = sorted(float(x) for c in dots for x in c.get_offsets()[:, 0])
     assert xs == pytest.approx(sorted([0.1, 0.15, 0.11, 0.16]))
     assert [x.get_text() for x in fig.legends[0].get_texts()] == ["B0", "XGB"]
+
+
+def test_waterfall_bars_put_sharpe_steps_and_the_dsr_in_separate_panels(tmp_path):
+    """F1: Sharpe steps as bars with B0 as a reference line; the DSR probability in its own
+    panel with the 0.95 bar (one measure per panel, no dual axis)."""
+    from edge_autopsy.reports.figures import waterfall_bars
+
+    t = pd.DataFrame({
+        "step": ["gross, lag 0 (infeasible reference)", "gross, lag 1", "after 10 bps/side costs",
+                 "after borrow", "DSR probability", "B0 net (benchmark)"],
+        "value": [0.71, 0.66, 0.45, 0.45, 0.12, 0.52],
+        "unit": ["sharpe"] * 4 + ["probability", "sharpe"],
+        "note": [""] * 6,
+    })  # fmt: skip
+    out = tmp_path / "f1.png"
+    fig = waterfall_bars(t, out, title="Hold-out 2017–2026")
+    assert out.exists() and out.stat().st_size > 1000
+    sh, dsr = fig.axes
+    assert [round(b.get_width(), 6) for b in sh.patches] == [0.71, 0.66, 0.45, 0.45]
+    assert to_hex(sh.patches[0].get_facecolor()) == NEUTRAL  # infeasible reference in gray
+    assert {round(ln.get_xdata()[0], 6) for ln in sh.lines} >= {0.52}  # B0 line
+    assert [round(b.get_width(), 6) for b in dsr.patches] == [0.12]
+    assert dsr.get_xlim() == (0.0, 1.0) and 0.95 in {ln.get_xdata()[0] for ln in dsr.lines}

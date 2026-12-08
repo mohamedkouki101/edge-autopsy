@@ -23,7 +23,7 @@ import pandas as pd
 
 from edge_autopsy.leaklab import _log_rows, honest_row, select_best
 from edge_autopsy.metrics import ic_summary, rank_ic, sharpe
-from edge_autopsy.reports.tables import _dev_rows
+from edge_autopsy.reports.tables import _dev_rows, trial_counts
 from edge_autopsy.stats.sharpe import deflated_sharpe, moments
 
 RATIO_COLS = ("sharpe_gross", "sharpe_net", "ic_mean")
@@ -48,10 +48,8 @@ def _ic(root, r: dict, labels: pd.Series, lo, hi) -> dict:
 
 
 def leak_table(log_path, root, rf: pd.Series, labels: pd.Series | None = None) -> pd.DataFrame:
-    dev = _dev_rows(Path(log_path), "dev")
-    n_rows = len(dev)
-    n_configs = n_rows + sum(int(r.get("n_inner_trials") or 0) for r in dev)
-    n_fits = n_rows + sum(int(r.get("n_inner_fits") or 0) for r in dev)
+    dev = _dev_rows(Path(log_path), "dev")  # V[SR] from the dev trial rows (as dev_stats)
+    n_configs, n_fits, _ = trial_counts(log_path, "dev")  # same N as T2 (P8-3)
     sr_trials = []
     for r in dev:
         d = _daily(root, r, rf)

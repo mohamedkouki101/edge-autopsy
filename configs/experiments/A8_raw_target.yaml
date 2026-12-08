@@ -1,0 +1,6 @@
+# A8 (PREREG §9): raw returns vs demeaned target.
+inherits: ../base.yaml
+name: A8_raw_target
+ablation: A8
+models: [xgb]
+target: raw

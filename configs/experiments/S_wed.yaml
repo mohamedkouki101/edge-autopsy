@@ -1,0 +1,6 @@
+# Sensitivity (PREREG §9): rebalance on Wednesday instead of Friday (day-of-week luck).
+inherits: ../base.yaml
+name: S_wed
+ablation: S-wed
+models: [xgb, momentum_12_1]
+rebalance_freq: W-WED

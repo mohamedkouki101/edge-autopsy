@@ -1,0 +1,7 @@
+# A10 (PREREG §9): top quintile vs top tercile.
+inherits: ../base.yaml
+name: A10_tercile
+ablation: A10
+models: [xgb]
+portfolio:
+  quantile: 0.3333333333333333

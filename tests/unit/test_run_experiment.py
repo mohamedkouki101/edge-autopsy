@@ -211,3 +211,39 @@ def test_ablation_rows_carry_their_id_and_others_have_none(panel, tmp_path):
     a, b = _rows(tmp_path)
     assert "ablation" not in a and b["ablation"] == "A9"
     assert a["config_hash"] == b["config_hash"]  # same model and config; the tag is metadata
+
+
+def test_raw_target_spec_trains_on_the_label_itself(panel, tmp_path):
+    """A8: target='raw' fits on the un-demeaned label; anything else but 'demeaned' raises."""
+    import dataclasses
+
+    OLS.calls, OLS.y_means = [], []
+    _run(dataclasses.replace(LEARNED, target="raw"), panel, tmp_path, cfg=_cfg(LEARN_START))
+    assert max(OLS.y_means) > 1e-4  # synthetic mean daily return 3e-4 -> weekly ~1.5e-3
+    with pytest.raises(ValueError, match="target"):
+        _run(dataclasses.replace(LEARNED, target="excess"), panel, tmp_path, cfg=_cfg(LEARN_START))
+
+
+def test_inverse_vol_weights_use_the_63_day_vol_known_at_t(panel, tmp_path):
+    """A5 (PREREG §9: inverse-63-day-vol). The vol frame is the 63-day std ending at t."""
+    from edge_autopsy.data.load import load_universe
+    from edge_autopsy.runner import INV_VOL_WINDOW, weight_vol
+
+    u = load_universe(panel, "ff49", end="2016-12-31", holdout_start="2017-01-02")
+    dates = u.returns.index[[400, 900, 1500]]
+    v = weight_vol(u.returns, dates)
+    assert INV_VOL_WINDOW == 63
+    expect = u.returns.rolling(63, min_periods=63).std().loc[dates]
+    pd.testing.assert_frame_equal(v, expect)
+    poisoned = u.returns.copy()
+    poisoned.loc[poisoned.index > dates[0]] = 9.0  # data after t must not matter
+    pd.testing.assert_series_equal(weight_vol(poisoned, dates[:1]).iloc[0], v.iloc[0])
+
+    cfg = _cfg()
+    cfg = cfg.model_copy(
+        update={"portfolio": cfg.portfolio.model_copy(update={"weighting": "inverse_vol"})}
+    )
+    iv = _run(MOMENTUM, panel, tmp_path, cfg=cfg)
+    eq = _run(MOMENTUM, panel, tmp_path)
+    assert iv["portfolio"]["weighting"] == "inverse_vol"
+    assert iv["metrics"]["sharpe_net"] != eq["metrics"]["sharpe_net"]

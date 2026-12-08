@@ -1,0 +1,6 @@
+# A4 (PREREG §9): drop the 3 market-level features.
+inherits: ../base.yaml
+name: A4_no_market
+ablation: A4
+models: [xgb]
+drop_features: [mkt_ret_21, mkt_vol_21, disp_21]

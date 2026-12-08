@@ -271,6 +271,7 @@ def honest_row(log_path) -> dict:
         r for r in _log_rows(log_path)
         if r.get("phase") == "dev" and r.get("model") == HONEST_MODEL
         and r.get("split", {}).get("scheme") == HONEST_SCHEME
+        and r.get("ablation") is None  # P8 ablations are xgb / expanding dev rows too
     ]  # fmt: skip
     if not rows:
         raise ValueError(f"no honest {HONEST_MODEL} ({HONEST_SCHEME}) dev row in {log_path}")

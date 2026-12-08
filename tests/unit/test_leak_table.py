@@ -17,7 +17,7 @@ EVAL = ["2000-06-01", "2002-06-28"]
 
 
 def _row(root, rid, model, edge, seed, phase="dev", scheme="expanding", leak=None, ic=0.02,
-         trials=0, fits=0):  # fmt: skip
+         trials=0, fits=0, ablation=None):  # fmt: skip
     rng = np.random.default_rng(seed)
     gross = pd.Series(0.0003 + edge + rng.normal(0, 0.01, len(IDX)), index=IDX)
     net = gross - 0.00005
@@ -37,6 +37,8 @@ def _row(root, rid, model, edge, seed, phase="dev", scheme="expanding", leak=Non
     }  # fmt: skip
     if leak:
         row["leak"] = {"kind": leak, "description": f"{leak} desc"}
+    if ablation:
+        row["ablation"] = ablation
     with (root / "e.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
     return net.loc[ev]
@@ -200,3 +202,22 @@ def test_recomputed_honest_ic_must_match_the_log(log6):
     (root / "e.jsonl").write_text("\n".join(json.dumps(x) for x in rows) + "\n")
     with pytest.raises(ValueError, match="recomputed honest IC"):
         leak_table(root / "e.jsonl", root, RF, labels=labels)
+
+
+def test_dsr_n_matches_dev_stats_when_ablation_rows_are_logged(log):
+    """Review finding 4: T3 uses the same N as T2 (P8-3: ablation rows count toward N);
+    the honest row and V[SR] are unchanged by them."""
+    from edge_autopsy.reports.tables import trial_counts
+
+    root, nets = log
+    before = leak_table(root / "e.jsonl", root, RF).set_index("row")
+    _row(root, "a3", "xgb", 0.0, 9, trials=12, fits=1368, ablation="A3")
+    t = leak_table(root / "e.jsonl", root, RF).set_index("row")
+    n_cfg, n_fit, n_abl = trial_counts(root / "e.jsonl", "dev")
+    assert (n_cfg, n_fit, n_abl) == (3 + 24 + 1 + 12, 3 + 2736 + 1 + 1368, 1)
+    rf = RF.loc[slice(*EVAL)]
+    srs = np.array([moments(nets[k], rf)["sr"] for k in ("b0", "xgb", "xgbr")])
+    mo = moments(nets["xgb"], rf)
+    expect = deflated_sharpe(mo["sr"], mo["T"], mo["skew"], mo["kurt"], srs, n_trials=n_fit)
+    assert t.loc["honest", "dsr_n_fits"] == pytest.approx(expect, rel=1e-12)
+    assert t.loc["honest", "sharpe_net"] == before.loc["honest", "sharpe_net"]

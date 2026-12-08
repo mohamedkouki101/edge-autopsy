@@ -121,6 +121,27 @@ class LearnedModel:
     # best trial -> params for the final refit on the whole training window (e.g. XGB tree
     # count from inner early stopping); None = the selected config as is
     refit_params: Callable[[dict], dict] | None = None
+    # training target: label minus the per-date mean (PREREG §3) or the raw label (A8)
+    target: str = "demeaned"
+
+
+TARGETS = ("demeaned", "raw")
+INV_VOL_WINDOW = 63  # A5: inverse-63-day-vol weights (PREREGISTRATION §9)
+
+
+def training_target(lab: pd.Series, kind: str) -> pd.Series:
+    """The fitted target: `demeaned` (default) or `raw` (ablation A8)."""
+    if kind == "demeaned":
+        return lab - lab.groupby(level="date").transform("mean")
+    if kind == "raw":
+        return lab
+    raise ValueError(f"target must be one of {TARGETS}, got {kind!r}")
+
+
+def weight_vol(returns: pd.DataFrame, dates) -> pd.DataFrame:
+    """63-day sample std of daily returns ending at (and including) each date: known at t."""
+    w = INV_VOL_WINDOW
+    return returns.rolling(w, min_periods=w).std().loc[pd.DatetimeIndex(dates)]
 
 
 def run_hash(cfg: ExperimentCfg, model: str, params: dict) -> str:
@@ -153,7 +174,7 @@ def _walk_forward_scores(model: LearnedModel, u: Universe, weekly, labels, cfg, 
         X = X[X.index.get_level_values("date") >= weekly[0]]
         labels = build_labels(u.returns, cfg.horizon, cfg.lag)
     lab = labels.reindex(X.index)
-    y = lab - lab.groupby(level="date").transform("mean")  # demeaned target (PREREG §3)
+    y = training_target(lab, model.target)  # demeaned (PREREG §3) unless ablation A8
     folds = walk_forward(weekly, days, cfg.split, period=period)
     if daily:
         from edge_autopsy.leaklab import unpurged_daily_fold
@@ -249,7 +270,8 @@ def run_experiment(
         n_trials, n_fits = len(model.configs), len(folds) * len(model.configs) * sp.inner_folds
     split["eval"] = [f"{lo:%Y-%m-%d}", f"{hi:%Y-%m-%d}"]
 
-    w = construct_weights(scores, u.available.loc[scores.index], cfg.portfolio)
+    vol = weight_vol(u.returns, scores.index) if cfg.portfolio.weighting == "inverse_vol" else None
+    w = construct_weights(scores, u.available.loc[scores.index], cfg.portfolio, vol=vol)
     if leak is not None and leak.weights_hook is not None:
         w = leak.weights_hook(w, u.returns.index)  # L1 only
     bt = run_backtest(w, u.returns, u.rf, cost=cost, lag=cfg.lag)

@@ -154,6 +154,7 @@ def test_seed_groups_enter_pbo_and_spa_as_their_seed_average(tmp_path):
     assert table["label"].tolist() == [
         "equal_weight_bh", "ridge (x)",
         "lstm (expanding, seed 0)", "lstm (expanding, seed 1)", "lstm (expanding, seed 2)",
+        "lstm (expanding, 3-seed average)",
     ]  # fmt: skip
     assert summary["n_rows"] == 5 and summary["n_groups"] == 3
     rf = RF.loc[EV]
@@ -164,3 +165,95 @@ def test_seed_groups_enter_pbo_and_spa_as_their_seed_average(tmp_path):
     s = spa_test(b0, pd.DataFrame(dict(zip(cols, [ridge, avg], strict=True))), reps=REPS, seed=7)
     assert summary["spa_pvalue"] == pytest.approx(s["pvalue"])
     assert summary["pbo_spa_series"] == ["equal_weight_bh", *cols]
+
+
+def test_ablation_rows_count_toward_n_but_stay_out_of_table_pbo_and_spa(log):
+    """P8-3: ablation / sensitivity rows are dev-phase trials for DSR N (distinct hash +
+    inner trials, re-runs once), never selection candidates (table, PBO, SPA)."""
+    root, _ = log
+    _, before = _go(log)
+    _run(root, "a3", "xgb", 0.0, 30, trials=12, fits=1368, ablation="A3")
+    _run(root, "a3r", "xgb", 0.0, 30, trials=12, fits=1368, chash="a3", ablation="A3")
+    _run(root, "sl0", "momentum_12_1", 0.0, 31, scheme="none (rule)", ablation="S-lag0")
+    table, summary = _go(log)
+    assert len(table) == 4 and summary["n_rows"] == 4
+    assert summary["n_ablation_rows"] == 2
+    assert summary["N_configs"] == 4 + 5 + 12 + 2 + 12
+    assert summary["N_fits"] == 4 + 570 + 1368 + 2 + 1368
+    for k in ("pbo", "spa_pvalue", "pbo_spa_series", "var_sr_daily"):
+        assert summary[k] == before[k], k
+
+
+def test_multi_seed_groups_get_a_seed_average_row_with_its_own_statistics(tmp_path):
+    """P8-2: the LSTM headline (CI, PSR, DSR, diff vs B0) is read on the seed-average
+    portfolio. The average row is not a trial: V[SR] and N come from the logged rows."""
+    b0 = _run(tmp_path, "b0", "equal_weight_bh", 0.0, 1, scheme="none (rule)")
+    ridge = _run(tmp_path, "ridge", "ridge", 0.0002, 3, trials=5, fits=50)
+    seeds = [
+        _run(tmp_path, f"l{s}", "lstm", 0.0001, 10 + s, trials=4, fits=40, scheme="expanding",
+             log_seed=s)
+        for s in range(3)
+    ]  # fmt: skip
+    table, summary = dev_stats(tmp_path / "e.jsonl", tmp_path, RF, reps=REPS, seed=7)
+    rf = RF.loc[EV]
+    avg = sum(seeds) / 3
+    row = table.set_index("label").loc["lstm (expanding, 3-seed average)"]
+    assert row["run_id"] == "l0,l1,l2"
+    ci = sharpe_ci(avg, rf, reps=REPS, seed=7)
+    assert row["sharpe_net"] == pytest.approx(ci["estimate"], rel=1e-12)
+    assert (row["ci_lo"], row["ci_hi"]) == pytest.approx((ci["lo"], ci["hi"]), rel=1e-12)
+    mo = moments(avg, rf)
+    srs = np.array([moments(s, rf)["sr"] for s in [b0, ridge, *seeds]])
+    assert summary["n_rows"] == 5 and summary["N_fits"] == 5 + 50 + 3 * 40
+    for col, n in (("dsr_n_configs", summary["N_configs"]), ("dsr_n_fits", summary["N_fits"])):
+        expect = deflated_sharpe(mo["sr"], mo["T"], mo["skew"], mo["kurt"], srs, n_trials=n)
+        assert row[col] == pytest.approx(expect, rel=1e-12)
+    assert row["psr"] == pytest.approx(psr(mo["sr"], mo["T"], mo["skew"], mo["kurt"]))
+    d = sharpe_diff_ci(avg, b0, rf, reps=REPS, seed=7)
+    assert row["diff_vs_b0"] == pytest.approx(d["estimate"], rel=1e-12)
+    assert summary["var_sr_daily"] == pytest.approx(float(np.var(srs, ddof=1)))
+
+
+def test_markdown_names_the_series_pbo_and_spa_ran_on(tmp_path):
+    """Review finding 5: PBO ran on n_groups series (seed averages), not n_rows rows."""
+    from edge_autopsy.reports.stats_table import markdown
+
+    _run(tmp_path, "b0", "equal_weight_bh", 0.0, 1, scheme="none (rule)")
+    for s in range(3):
+        _run(tmp_path, f"l{s}", "lstm", 0.0001, 10 + s, trials=4, scheme="expanding", log_seed=s)
+    table, summary = dev_stats(tmp_path / "e.jsonl", tmp_path, RF, reps=REPS, seed=7)
+    md = markdown(table, summary)
+    assert "2 series (4 dev rows" in md
+    assert f"fits N = {summary['N_fits']} (headline" in md
+
+
+HO_EV = ["2002-07-01", "2002-09-06"]
+
+
+def test_holdout_table_deflates_with_the_dev_trials_not_the_holdout_rows(log):
+    """P9 T1: on the hold-out, DSR uses the dev trial count N and the dev trials' V[SR]
+    (the hold-out rows are the frozen choice, not trials)."""
+    root, dev = log
+    for rid, model, edge, seed, scheme in (("hb0", "equal_weight_bh", 0.0, 11, "none (rule)"),
+                                           ("hx", "xgb", 0.0003, 12, "x")):  # fmt: skip
+        _run(root, rid, model, edge, seed, ev=HO_EV, scheme=scheme, phase="holdout")
+    t, s = dev_stats(root / "e.jsonl", root, RF, reps=REPS, phase="holdout", trials_from="dev")
+    _, sd = dev_stats(root / "e.jsonl", root, RF, reps=REPS)
+    assert s["phase"] == "holdout" and s["trials_from"] == "dev" and s["eval"] == HO_EV
+    assert (s["N_fits"], s["N_configs"], s["var_sr_daily"]) == (
+        sd["N_fits"],
+        sd["N_configs"],
+        sd["var_sr_daily"],
+    )
+    sl = slice(*HO_EV)
+    net = pd.read_parquet(root / "results" / "hx" / "daily.parquet")["net"].loc[sl]
+    mo = moments(net, RF.loc[sl])
+    dev_sr = [moments(n, RF.loc[EV])["sr"] for n in dev.values()]
+    x = t.set_index("label").loc["xgb (x)"]
+    assert x["dsr_n_fits"] == pytest.approx(
+        deflated_sharpe(mo["sr"], mo["T"], mo["skew"], mo["kurt"], np.array(dev_sr),
+                        n_trials=sd["N_fits"]), rel=1e-12)  # fmt: skip
+    assert list(t["label"]) == ["equal_weight_bh", "xgb (x)"]
+    from edge_autopsy.reports.stats_table import markdown
+
+    assert markdown(t, s).startswith("Hold-out 2002-07-01 .. 2002-09-06")

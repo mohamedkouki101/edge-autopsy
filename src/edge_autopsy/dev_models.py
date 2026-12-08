@@ -70,9 +70,12 @@ def run_dev_models(
     config_path: str = "configs/base.yaml",
     seeds=None,
     ablation: str | None = None,
+    phase: str = "dev",
 ) -> list[dict]:
-    """One run per (model, scheme[, seed]). `seeds` replaces the base seed (P7 N3: LSTM
-    seeds 0-4, each its own config_hash); `ablation` tags pre-registered ablation rows."""
+    """One run per (model, scheme[, seed]). phase="holdout" (P9) runs the same spec on the
+    hold-out window behind the guard; the config_hash is the dev one. `seeds` replaces the
+    base seed (P7 N3: LSTM seeds 0-4, each its own config_hash); `ablation` tags
+    pre-registered ablation rows."""
     rows = []
     for build in models:
         for scheme in schemes:
@@ -88,6 +91,8 @@ def run_dev_models(
                     note += f"; seed {seed}"
                 if ablation is not None:
                     note += f"; ablation {ablation} (PREREG §9)"
+                if phase == "holdout":
+                    note += "; P9 single hold-out run (configs/final.yaml)"
                 rows.append(
                     run_experiment(
                         c,
@@ -97,7 +102,7 @@ def run_dev_models(
                         results_dir=results_dir,
                         data_version=data_version,
                         config_path=config_path,
-                        phase="dev",
+                        phase=phase,
                         pre_registered=True,
                         notes=note,
                         ablation=ablation,

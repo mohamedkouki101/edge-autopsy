@@ -1,0 +1,7 @@
+# A7 (PREREG §9): long-only vs long-short (top vs bottom quintile; borrow 25 bps/yr base).
+inherits: ../base.yaml
+name: A7_long_short
+ablation: A7
+models: [xgb]
+portfolio:
+  kind: long_short

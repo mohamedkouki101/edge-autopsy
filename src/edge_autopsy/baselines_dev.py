@@ -27,6 +27,7 @@ from edge_autopsy.models.baselines import (
 )
 from edge_autopsy.portfolio import construct_weights
 from edge_autopsy.runner import log_run, make_run_id
+from edge_autopsy.splits import holdout_guard
 
 BASELINES = {
     "equal_weight_bh": "B0: equal weight, all available, monthly rebalance",
@@ -35,6 +36,22 @@ BASELINES = {
     "momentum_12_1": "B3: 12-1 industry momentum, weekly top quintile",
     "reversal_1w": "B4: 1-week reversal, weekly top quintile",
 }
+
+
+def baseline_params(cfg: ExperimentCfg) -> dict[str, dict]:
+    """The logged params of B0-B4 (their config_hash input); one source for runs and pins."""
+    lb, skip = cfg.features.mom_12_1
+    return {
+        "equal_weight_bh": {"rebalance": "month_end"},
+        "vw_market": {},
+        "hist_mean": {"min_obs": 252},
+        "momentum_12_1": {"lookback": lb, "skip": skip},
+        "reversal_1w": {"days": 5},
+    }
+
+
+def baseline_hashes(cfg: ExperimentCfg) -> dict[str, str]:
+    return {m: _run_hash(cfg, m, p) for m, p in baseline_params(cfg).items()}
 
 
 def _run_hash(cfg: ExperimentCfg, model: str, params: dict) -> str:
@@ -55,12 +72,21 @@ def run_baselines(
     results_dir: Path,
     data_version: str,
     config_path: str = "configs/base.yaml",
+    phase: str = "dev",
 ) -> list[dict]:
+    """phase="holdout" (P9): the same rules on split.holdout_start .. holdout_end, behind the
+    guard (checked before any data is read); config_hash is unchanged (eval is not config)."""
     sp, d = cfg.split, cfg.data
-    dev_end = pd.Timestamp(sp.dev_test_end)
+    if phase == "holdout":
+        holdout_guard()
+        ev_start, dev_end = pd.Timestamp(sp.holdout_start), pd.Timestamp(sp.holdout_end)
+    elif phase == "dev":
+        ev_start, dev_end = pd.Timestamp(sp.dev_test_start), pd.Timestamp(sp.dev_test_end)
+    else:
+        raise ValueError(f"phase must be 'dev' or 'holdout', got {phase!r}")
     u = load_universe(panel_path, cfg.universe, end=dev_end, holdout_start=sp.holdout_start)
     start = pd.Timestamp(d.sample_start)
-    eval_slice = slice(pd.Timestamp(sp.dev_test_start), dev_end)
+    eval_slice = slice(ev_start, dev_end)
     cost = CostModel.from_cfg(cfg.costs)
 
     days = u.returns.index
@@ -74,19 +100,20 @@ def run_baselines(
     def score_weights(scores: pd.DataFrame) -> pd.DataFrame:
         return construct_weights(scores.loc[weekly], u.available.loc[weekly], cfg.portfolio)
 
+    bp = baseline_params(cfg)
     specs = {
-        "equal_weight_bh": ("monthly", None, {"rebalance": "month_end"}),
-        "vw_market": ("index", None, {}),
-        "hist_mean": ("weekly", hist_mean_score(u.returns, 252), {"min_obs": 252}),
+        "equal_weight_bh": ("monthly", None, bp["equal_weight_bh"]),
+        "vw_market": ("index", None, bp["vw_market"]),
+        "hist_mean": ("weekly", hist_mean_score(u.returns, 252), bp["hist_mean"]),
         "momentum_12_1": (
             "weekly",
             momentum_12_1_score(u.returns, *cfg.features.mom_12_1),
-            {"lookback": cfg.features.mom_12_1[0], "skip": cfg.features.mom_12_1[1]},
+            bp["momentum_12_1"],
         ),
-        "reversal_1w": ("weekly", reversal_1w_score(u.returns, 5), {"days": 5}),
+        "reversal_1w": ("weekly", reversal_1w_score(u.returns, 5), bp["reversal_1w"]),
     }
 
-    results, b0_net = [], None
+    results, b0_net, records = [], None, []
     for model, (kind, scores, params) in specs.items():
         if kind == "index":
             gross = net = u.mkt
@@ -135,13 +162,13 @@ def run_baselines(
             "config_hash": _run_hash(cfg, model, params),
             "config_path": config_path,
             "data_manifest_hash": data_version,
-            "phase": "dev",
+            "phase": phase,
             "universe": cfg.universe,
             "model": model,
             "params": params,
             "split": {
                 "scheme": "none (rule)",
-                "eval": [str(sp.dev_test_start), str(dev_end.date())],
+                "eval": [str(ev_start.date()), str(dev_end.date())],
             },
             "portfolio": (
                 {"type": "equal_weight_all", "rebalance": "monthly"}
@@ -159,9 +186,16 @@ def run_baselines(
             "metrics": m,
             "ci": None,
             "results_path": rel.as_posix() + "/",
-            "pre_registered": False,
-            "notes": BASELINES[model] + "; logged before PREREGISTRATION (V1).",
+            "pre_registered": phase == "holdout",  # the frozen pipeline (R5)
+            "notes": BASELINES[model]
+            + (
+                "; P9 single hold-out run (configs/final.yaml)."
+                if phase == "holdout"
+                else "; logged before PREREGISTRATION (V1)."
+            ),
         }
-        log_run(log_path, record, run_id=run_id)
+        records.append((record, run_id))
         results.append({"run_id": run_id, "model": model, **m})
+    for record, run_id in records:  # all five or none (a crash above logs nothing)
+        log_run(log_path, record, run_id=run_id)
     return results

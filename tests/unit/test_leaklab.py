@@ -276,3 +276,15 @@ def test_honest_row_and_logged_leaks_are_read_from_the_log(tmp_path):
     log.write_text(json.dumps(rows[0]) + "\n")
     with pytest.raises(ValueError, match="honest"):
         leaklab.honest_row(log)
+
+
+def test_honest_row_ignores_ablation_and_sensitivity_rows(tmp_path):
+    """Review finding 2: P8 XGB ablations are dev / xgb / expanding rows too."""
+    log = tmp_path / "e.jsonl"
+    rows = [
+        {"run_id": "p", "phase": "dev", "model": "xgb", "split": {"scheme": "expanding"}},
+        {"run_id": "a10", "phase": "dev", "model": "xgb", "split": {"scheme": "expanding"},
+         "ablation": "A10"},
+    ]  # fmt: skip
+    log.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    assert leaklab.honest_row(log)["run_id"] == "p"

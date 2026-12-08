@@ -1,0 +1,7 @@
+# A2 (PREREG §9): annual vs quarterly refit. Primary XGB, expanding; refit every 13 rebalances.
+inherits: ../base.yaml
+name: A2_quarterly_refit
+ablation: A2
+models: [xgb]
+split:
+  refit_every: 13

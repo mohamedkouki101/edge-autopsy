@@ -1,0 +1,7 @@
+# Sensitivity (PREREG §9): execution lag 0 = fill at the signal close.
+# INFEASIBLE reference (same-bar execution, leak L1's timing); never reported as a result.
+inherits: ../base.yaml
+name: S_lag0
+ablation: S-lag0
+models: [xgb, momentum_12_1]
+lag: 0

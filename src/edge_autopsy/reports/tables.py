@@ -4,6 +4,12 @@
 Costs are linear and the gross path doesn't depend on them (the engine drifts weights on gross
 returns), so net returns at any per-side cost c are exactly gross - traded * c - borrow.
 Every row is first checked against its logged net Sharpe; a mismatch raises.
+
+Break-even cost (PREREGISTRATION §6, read by H5): the per-side cost at which the row's net
+Sharpe equals B0's net Sharpe, B0 paying the same cost on its own turnover; found by
+root-finding (brentq, 1e-6 bps). 0 if B0 already wins at zero cost, inf if the row still
+wins at 10,000 bps, blank for B0 itself or when no B0 row is logged.
+`break_even_bps_zero` (net Sharpe = 0) is a secondary reading, not H5's.
 """
 
 from __future__ import annotations
@@ -13,8 +19,12 @@ import math
 from pathlib import Path
 
 import pandas as pd
+from scipy.optimize import brentq
 
 from edge_autopsy.metrics import sharpe
+
+BENCHMARK_MODEL = "equal_weight_bh"
+BREAK_EVEN_MAX_BPS = 1e4
 
 
 def _dev_rows(log_path: Path, phase: str, ablations: bool = False) -> list[dict]:
@@ -24,8 +34,35 @@ def _dev_rows(log_path: Path, phase: str, ablations: bool = False) -> list[dict]
     for line in Path(log_path).read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
         if r.get("phase") == phase and (ablations or r.get("ablation") is None):
+            if phase == "holdout" and r["config_hash"] in rows:
+                continue  # P8-6: the first hold-out run of a config stays the headline
             rows[r["config_hash"]] = r  # identical re-run: keep the latest, first position
     return list(rows.values())
+
+
+def trial_counts(log_path, phase: str = "dev") -> tuple[int, int, int]:
+    """DSR trial counts (PREREG §8; P8 rulings P8-1, P8-3): distinct rows of `phase`,
+    ablation / sensitivity rows included, plus their inner configs (N_configs) or inner
+    fits (N_fits). Returns (N_configs, N_fits, number of ablation rows)."""
+    rows = _dev_rows(Path(log_path), phase, ablations=True)
+    n_cfg = len(rows) + sum(int(r.get("n_inner_trials") or 0) for r in rows)
+    n_fit = len(rows) + sum(int(r.get("n_inner_fits") or 0) for r in rows)
+    return n_cfg, n_fit, sum(1 for r in rows if r.get("ablation"))
+
+
+def check_seed_groups(groups: dict[str, list[dict]]) -> None:
+    """Rows grouped under one name are seeds of one model: their seeds must all differ."""
+    for name, rows in groups.items():
+        seeds = [r.get("seed") for r in rows]
+        if len(set(seeds)) != len(seeds):
+            raise ValueError(
+                f"{name}: {len(rows)} different configs with the same seed ({seeds}); "
+                "they are not seeds of one model, so they cannot be labelled or averaged as such"
+            )
+
+
+def avg_label(name: str, k: int) -> str:
+    return f"{name[:-1]}, {k}-seed average)" if name.endswith(")") else f"{name} ({k}-seed average)"
 
 
 def _base_label(r: dict) -> str:
@@ -36,18 +73,48 @@ def _base_label(r: dict) -> str:
 def _labels(rows: list[dict]) -> list[str]:
     """model (scheme); the seed is added where one (model, scheme) has several seeds."""
     names = [_base_label(r) for r in rows]
-    seeds: dict[str, set] = {}
+    groups: dict[str, list[dict]] = {}
     for n, r in zip(names, rows, strict=True):
-        seeds.setdefault(n, set()).add(r.get("seed"))
-    return [
-        n if len(seeds[n]) == 1 else f"{n[:-1]}, seed {r.get('seed')})"
-        for n, r in zip(names, rows, strict=True)
-    ]
+        groups.setdefault(n, []).append(r)
+    check_seed_groups(groups)
+
+    def seeded(n, r):
+        s = f"seed {r.get('seed')}"
+        return f"{n[:-1]}, {s})" if n.endswith(")") else f"{n} ({s})"
+
+    return [n if len(groups[n]) == 1 else seeded(n, r) for n, r in zip(names, rows, strict=True)]
+
+
+def _paths(root, r: dict) -> dict:
+    d = pd.read_parquet(Path(root) / r["results_path"] / "daily.parquet")
+    lo, hi = r["split"]["eval"]
+    d = d.loc[lo:hi]
+    gross = d["gross"]
+    traded = d["traded"] if "traded" in d else gross * 0.0
+    cost = d["cost"] if "cost" in d else gross * 0.0
+    return {"gross": gross, "traded": traded, "borrow": gross - d["net"] - cost}
+
+
+def break_even_vs(p: dict, b: dict, rfe: pd.Series) -> float:
+    """Per-side cost (bps) at which net Sharpe of path p equals that of benchmark path b."""
+
+    def gap(c):
+        sp = sharpe(p["gross"] - p["traded"] * c / 1e4 - p["borrow"], rfe)
+        sb = sharpe(b["gross"] - b["traded"] * c / 1e4 - b["borrow"], rfe)
+        return sp - sb
+
+    if gap(0.0) <= 0:
+        return 0.0
+    if gap(BREAK_EVEN_MAX_BPS) > 0:
+        return math.inf
+    return float(brentq(gap, 0.0, BREAK_EVEN_MAX_BPS, xtol=1e-6))
 
 
 def cost_grid_table(log_path, root, rf: pd.Series, grid_bps, phase: str = "dev") -> pd.DataFrame:
     out = []
     rows = _dev_rows(log_path, phase)
+    bench = [r for r in rows if r["model"] == BENCHMARK_MODEL]
+    b_path = _paths(root, bench[-1]) if bench else None
     for r, label in zip(rows, _labels(rows), strict=True):
         d = pd.read_parquet(Path(root) / r["results_path"] / "daily.parquet")
         lo, hi = r["split"]["eval"]
@@ -79,7 +146,12 @@ def cost_grid_table(log_path, root, rf: pd.Series, grid_bps, phase: str = "dev")
         }
         mt = float(traded.mean())
         excess = float((gross - borrow - rfe).mean())
-        row["break_even_bps"] = excess / mt * 1e4 if mt > 0 else None
+        row["break_even_bps_zero"] = excess / mt * 1e4 if mt > 0 else None
+        row["break_even_bps"] = (
+            None
+            if b_path is None or r["model"] == BENCHMARK_MODEL
+            else break_even_vs(_paths(root, r), b_path, rfe.reindex(b_path["gross"].index))
+        )
         row["n_inner_trials"] = r.get("n_inner_trials", 0)
         out.append(row)
     return pd.DataFrame(out)

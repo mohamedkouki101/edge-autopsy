@@ -544,6 +544,107 @@ def task_freeze(_: argparse.Namespace) -> int:
     return 0
 
 
+def _freeze_paths() -> dict:
+    from edge_autopsy.data.download import manifest_hash
+
+    return {
+        "base_path": ROOT / "configs" / "base.yaml",
+        "prereg_doc": ROOT / "PREREGISTRATION.md",
+        "prereg_lock": ROOT / "PREREGISTRATION.lock",
+        "data_version": manifest_hash(ROOT / "data" / "raw"),
+    }
+
+
+HOLDOUT_WORKERS = ROOT / "holdout_workers"  # the one directory every unseal worker writes to
+
+
+def _holdout_paths() -> dict:
+    return {
+        "final_path": ROOT / "configs" / "final.yaml",
+        "main_log": ROOT / "experiments.jsonl",
+        "panel_path": ROOT / "data" / "processed" / "panel.parquet",
+        **_freeze_paths(),
+    }
+
+
+def task_unseal_check(_: argparse.Namespace) -> int:
+    """P9 pre-flight, sealed (dev data only): the freeze verifies, all 19 pinned hashes are
+    planned by today's code, and B0-B4 re-run on dev reproduce their logged rows exactly.
+    Run it right before setting UNSEAL."""
+    import tempfile
+
+    from edge_autopsy.holdout import preflight
+
+    with tempfile.TemporaryDirectory() as tmp:
+        r = preflight(scratch_dir=tmp, **_holdout_paths())
+    print(f"pre-flight OK: {r['n_runs']} pinned runs in {r['n_jobs']} jobs; "
+          f"{r['baselines_reproduced']} baselines reproduce their dev rows")  # fmt: skip
+    return 0
+
+
+def task_unseal(args: argparse.Namespace) -> int:
+    """P9 H1: the single hold-out run of configs/final.yaml. Needs UNSEAL=I_ACCEPT (set by
+    Kouki). --worker = this worker's name (its log is holdout_workers/<name>.jsonl; every
+    worker shares that directory, and each job is claimed there before it runs); --only = job
+    keys (`baselines`, `<model>:<scheme>:<seed>`). Never reruns a logged or claimed job."""
+    import time
+
+    from edge_autopsy.holdout import run_holdout, worker_log
+
+    if not args.worker:
+        raise SystemExit("unseal needs --worker <name>; rows are merged by holdout-merge")
+    log = worker_log(HOLDOUT_WORKERS, args.worker)  # validates the name before any work
+    HOLDOUT_WORKERS.mkdir(exist_ok=True)
+    t0 = time.time()
+    rows = run_holdout(results_dir=ROOT / "results", log_path=log,
+                       only=args.only.split(",") if args.only else None,
+                       **_holdout_paths())  # fmt: skip
+    for r in rows:
+        m = r["metrics"]
+        ic = "—" if m.get("ic_mean") is None else f"{m['ic_mean']:.4f}"
+        print(f"{r['model']} ({r['split']['scheme']}, seed {r['seed']}): ic={ic} "
+              f"net={m['sharpe_net']:.3f} run={r['run_id']}", flush=True)  # fmt: skip
+    print(f"{len(rows)} hold-out rows logged to {log.relative_to(ROOT)} ({time.time() - t0:.0f} s)")
+    return 0
+
+
+def task_holdout_merge(_: argparse.Namespace) -> int:
+    """P9 H1: append the 19 hold-out rows from holdout_workers/*.jsonl to experiments.jsonl,
+    in final.yaml order, once (refuses an incomplete or doubled set, or mixed code/data)."""
+    from edge_autopsy.holdout import merge_holdout
+
+    logs = sorted(HOLDOUT_WORKERS.glob("*.jsonl"))
+    if not logs:
+        raise SystemExit(f"no worker logs in {HOLDOUT_WORKERS.relative_to(ROOT)}/")
+    added = merge_holdout(ROOT / "configs" / "final.yaml", logs, ROOT / "experiments.jsonl",
+                          root=ROOT)  # fmt: skip
+    print(f"merged {len(added)} hold-out rows from {len(logs)} worker logs")
+    return 0
+
+
+def task_holdout_report(_: argparse.Namespace) -> int:
+    """P9 H2: T1 results/tables/holdout_stats, the waterfall + F1 and results/VERDICTS.md,
+    from experiments.jsonl (needs UNSEAL=I_ACCEPT: it reads hold-out returns). The freeze is
+    verified first; 10,000 bootstrap reps, base seed."""
+    from edge_autopsy.config import load_config
+    from edge_autopsy.data.load import load_universe
+    from edge_autopsy.freeze import verify_final
+    from edge_autopsy.reports.holdout_report import build_holdout_report
+
+    log = ROOT / "experiments.jsonl"
+    verify_final(ROOT / "configs" / "final.yaml", log_path=log, **_freeze_paths())
+    cfg = load_config(ROOT / "configs" / "base.yaml")
+    sp = cfg.split
+    u = load_universe(ROOT / "data" / "processed" / "panel.parquet", cfg.universe,
+                      end=sp.holdout_end, holdout_start=sp.holdout_start)  # fmt: skip
+    final = ROOT / "configs" / "final.yaml"
+    for p in build_holdout_report(log, ROOT, u, cfg, ROOT / "results", reps=10_000,
+                                  seed=cfg.seed, final_path=final):  # fmt: skip
+        print(f"== {p.relative_to(ROOT)}")
+    print((ROOT / "results" / "VERDICTS.md").read_text(encoding="utf-8"))
+    return 0
+
+
 TASKS = {
     "setup": task_setup,
     "test": task_test,
@@ -563,6 +664,10 @@ TASKS = {
     "ablations": task_ablations,
     "p8-report": task_p8_report,
     "freeze": task_freeze,
+    "unseal-check": task_unseal_check,
+    "unseal": task_unseal,
+    "holdout-merge": task_holdout_merge,
+    "holdout-report": task_holdout_report,
 }
 
 
@@ -575,8 +680,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--parts", default="n3,a9-nn,a9-xgb", help="lstm: n3, a9-nn, a9-xgb")
     p.add_argument("--seeds", default="0,1,2,3,4", help="lstm: seeds (ROADMAP N3: 0-4)")
     p.add_argument("--schemes", default="expanding,rolling", help="lstm: n3 schemes")
-    p.add_argument("--log", default=None, help="lstm/ablations: write rows here, not the log")
-    p.add_argument("--only", default=None, help="ablations: ids to run, e.g. A3,S-lag0")
+    p.add_argument("--log", default=None, help="lstm/ablations: worker log")
+    p.add_argument("--worker", default=None, help="unseal: worker name (holdout_workers/<name>)")
+    p.add_argument("--only", default=None, help="ablations: ids (A3,S-lag0); unseal: job keys")
     args = p.parse_args(argv)
     return TASKS[args.task](args)
 

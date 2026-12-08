@@ -1,0 +1,7 @@
+# A5 (PREREG §9): equal vs inverse-63-day-vol weights.
+inherits: ../base.yaml
+name: A5_inverse_vol
+ablation: A5
+models: [xgb]
+portfolio:
+  weighting: inverse_vol

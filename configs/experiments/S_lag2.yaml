@@ -1,0 +1,8 @@
+# Sensitivity (PREREG §9): execution lag 2 days. purge_days 7 = lag + horizon (config rule).
+inherits: ../base.yaml
+name: S_lag2
+ablation: S-lag2
+models: [xgb, momentum_12_1]
+lag: 2
+split:
+  purge_days: 7
